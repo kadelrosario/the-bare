@@ -16,22 +16,28 @@
 
   /* ---------- fixed frame: logo, menu, search, indicator, next ---------- */
   .logo{position:fixed;z-index:10;top:22px;left:4%;font-size:clamp(34px,4.2vw,58px);line-height:1.25;letter-spacing:.06em}
-  nav{position:fixed;z-index:10;top:42px;left:26%;display:flex;gap:clamp(28px,5.5vw,84px);font-size:14px;letter-spacing:.04em}
+  nav{position:fixed;z-index:10;top:40px;left:50%;transform:translateX(-50%);display:flex;gap:clamp(32px,5vw,80px);font-size:18px;letter-spacing:.04em;white-space:nowrap}
   nav a{position:relative}
   nav a::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:1px;background:currentColor;transform:scaleX(0);transition:transform .3s}
   nav a:hover::after{transform:scaleX(1)}
-  .tools{position:fixed;z-index:10;top:40px;right:7%;display:flex;gap:12px;align-items:center}
-  .tools svg{width:14px;height:14px;display:block}
-  .search{position:fixed;z-index:10;top:96px;right:3%;display:flex;align-items:flex-end;gap:8px;font-size:13px;letter-spacing:.04em}
-  .search input{border:0;border-bottom:1px solid #777;width:min(130px,22vw);font:inherit;padding:2px 0;outline:none;background:transparent}
+  .tools{position:fixed;z-index:10;top:40px;right:3%;display:flex;gap:18px;align-items:center}
+  .tools svg{width:20px;height:20px;display:block}
+  .search{position:fixed;z-index:10;top:96px;right:3%;display:flex;align-items:flex-end;gap:10px;font-size:17px;letter-spacing:.04em}
+  .search input{border:0;border-bottom:1px solid #777;width:min(260px,28vw);font:inherit;padding:2px 0;outline:none;background:transparent;border-radius:0;transition:border-color .25s}
+  .search input:focus{border-bottom-color:#111}
+  .search button{letter-spacing:inherit;position:relative}
+  .search button::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:1px;background:currentColor;transform:scaleX(0);transition:transform .3s}
+  .search button:hover::after,.search button:focus-visible::after{transform:scaleX(1)}
+  .search-note{position:fixed;z-index:10;top:126px;right:3%;font-size:12px;color:#777;letter-spacing:.04em;opacity:0;transform:translateY(-4px);transition:opacity .3s,transform .3s;pointer-events:none}
+  .search-note.show{opacity:1;transform:none}
 
-  .dots{position:fixed;z-index:10;right:3%;top:150px;display:flex;flex-direction:column;gap:6px;list-style:none}
+  .dots{position:fixed;z-index:10;right:3%;top:160px;display:flex;flex-direction:column;gap:6px;list-style:none}
   .dots button{display:block;width:9px;height:9px;border-radius:50%;background:#d9d9d9;border:1px solid #d9d9d9;transition:background .3s,border-color .3s,transform .3s}
   .dots button:hover{transform:scale(1.25)}
   .dots button[aria-current="true"]{background:#ececec;border-color:#555}
 
   /* pager: ↑ / counter / ↓ — text labels only on the first and last page */
-  .pager{position:fixed;z-index:10;right:3%;bottom:90px;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:13px;letter-spacing:.08em}
+  .pager{position:fixed;z-index:10;right:3%;bottom:108px;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:13px;letter-spacing:.08em}
   .pager button{display:flex;flex-direction:column;align-items:center;gap:8px;transition:opacity .4s}
   .pager button:disabled{opacity:.18;cursor:default}
   .pager svg{width:16px;height:28px;transition:transform .4s ease}
@@ -44,44 +50,508 @@
 
   /* ---------- sliding sections: the track is one screen tall, sections stack below ---------- */
   .track{height:100%;transition:transform 1s cubic-bezier(.77,0,.18,1);will-change:transform}
-  section{height:100%;position:relative;overflow:hidden}
+  /* content gutter: page content stays within a centred 1200px column on wide screens.
+     Only the sections get it; the menu, search, dots, arrows and footer stay at the edges. */
+  :root{--content:1200px;--gutter:max(96px, calc((100vw - var(--content)) / 2))}
+  section{height:100%;position:relative;overflow:hidden;padding-left:var(--gutter);padding-right:var(--gutter)}
 
   /* footer: fixed like the menu, stays put while pages slide */
-  .foot{position:fixed;z-index:10;left:0;right:0;bottom:0;height:64px;padding:0 3% 0 4%;border-top:1px solid #e4e4e4;
+  .foot{position:fixed;z-index:10;left:0;right:0;bottom:0;height:84px;padding:0 3% 0 4%;border-top:1px solid #e4e4e4;
     display:grid;grid-template-columns:1fr auto 1fr;align-items:center;font-size:12px;letter-spacing:.06em;color:#555;background:#fff}
   .foot ul{list-style:none;display:flex;gap:clamp(18px,3vw,44px)}
   .foot a{position:relative;transition:color .25s}
   .foot a:hover{color:#111}
   .foot .social{justify-self:end}
   .foot .copy-r{white-space:nowrap}
+  .foot .mid{display:flex;flex-direction:column;align-items:center;gap:9px}
+  .foot .policies{font-size:11px;color:#8a8a8a;gap:clamp(14px,2vw,30px)}
 
-  .hero{display:flex;align-items:center;padding:150px 12% 120px 14%;gap:6%}
-  .hero img{height:min(62vh,520px);width:auto;flex:none;opacity:0;transform:translateY(24px);transition:opacity 1s .35s,transform 1s .35s}
-  .hero .copy{max-width:min(640px,48vw);opacity:0;transform:translateY(24px);transition:opacity 1s .55s,transform 1s .55s}
-  .hero.in img,.hero.in .copy{opacity:1;transform:none}
-  .hero h1{font-weight:400;font-size:clamp(22px,2.5vw,38px);white-space:nowrap;letter-spacing:.08em;line-height:1.2}
-  .hero p{max-width:31em;margin:18px 0 26px;font-size:clamp(13px,1.05vw,16px);line-height:1.35;letter-spacing:.02em}
-  .shop{display:inline-block;background:#d9d9d9;border-radius:6px;padding:9px 22px;font-size:13px;letter-spacing:.06em;transition:background .25s}
+  /* ---------- container 1: product carousel ---------- */
+  .hero{padding-top:150px;padding-bottom:140px}
+  .carousel{position:relative;height:100%;--dx:48px;opacity:0;transform:translateY(24px);transition:opacity 1s .35s,transform 1s .35s}
+  .hero.in .carousel{opacity:1;transform:none}
+  .slide{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;gap:5%;
+    visibility:hidden;transition:visibility 0s 1.1s}
+  .slide.is-active,.slide.is-leaving{visibility:visible;transition:none}
+  .slide .media{height:100%;display:flex;align-items:center;justify-content:center;min-width:0}
+  .slide img{height:var(--h);width:auto;max-width:100%;object-fit:contain;
+    opacity:0;transform:translateX(var(--dx));transition:opacity .8s ease,transform 1.1s cubic-bezier(.2,.7,.2,1)}
+  .slide .copy{max-width:min(640px,48vw);opacity:0;transform:translateX(calc(var(--dx) * .6));transition:opacity .8s .12s ease,transform 1.1s .12s cubic-bezier(.2,.7,.2,1)}
+  .slide.is-active img,.slide.is-active .copy{opacity:1;transform:none}
+  .slide.is-leaving img,.slide.is-leaving .copy{opacity:0;transform:translateX(calc(var(--dx) * -1));transition-delay:0s}
+  .slide .ttl{font-weight:400;font-size:clamp(26px,2.9vw,44px);white-space:nowrap;letter-spacing:.08em;line-height:1.2}
+  .slide .ttl.stack{text-align:center;line-height:1.3}
+  .slide .ttl.stack span{display:block}
+  .slide p{max-width:31em;margin:20px 0 28px;font-size:clamp(15px,1.25vw,19px);line-height:1.45;letter-spacing:.02em}
+  /* image heights per product, matched to the design */
+  .s-lotion{--h:min(56vh,500px)} .s-wash{--h:min(58vh,520px)} .s-soap{--h:min(34vh,300px)}
+  .s-kit{--h:min(50vh,450px)} .s-cream{--h:min(26vh,240px)}
+  /* navigation circles at the bottom */
+  .cdots{position:absolute;left:50%;bottom:104px;transform:translateX(-50%);display:flex;gap:8px;list-style:none;z-index:2}
+  .cdots button{display:block;width:11px;height:11px;border-radius:50%;background:#d9d9d9;border:1px solid #d9d9d9;transition:background .3s,border-color .3s,transform .3s}
+  .cdots button:hover{transform:scale(1.2)}
+  .cdots button[aria-current="true"]{background:#ececec;border-color:#555}
+
+  /* ---------- container 2: new arrivals ---------- */
+  .arrivals{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-top:150px;padding-bottom:140px;
+    --cards:min(1000px, calc((100vh - 660px) * 4 + 108px))}
+  .na-title{font-weight:400;font-size:clamp(30px,3vw,46px);letter-spacing:.12em;line-height:1.2}
+  .na-intro{max-width:44em;margin:18px auto 0;font-size:clamp(15px,1.25vw,19px);line-height:1.45;letter-spacing:.04em}
+  .na-grid{list-style:none;width:100%;max-width:var(--cards);margin-top:clamp(24px,4vh,40px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px;text-align:left}
+  .card{display:flex;flex-direction:column;gap:5px;font-size:16px;letter-spacing:.08em}
+  .card .ph{display:block;aspect-ratio:1;overflow:hidden;background:#f6f4f0;margin-bottom:6px}
+  .card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+  .card:hover img{transform:scale(1.04)}
+  .card .pt{position:relative;align-self:flex-start}
+  .card .pt::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .3s}
+  .card:hover .pt::after{transform:scaleX(1)}
+  .card .pp{color:#555}
+  /* arrive: title, text, then the four cards one after another */
+  .arrivals .na-title,.arrivals .na-intro,.arrivals .na-grid li{opacity:0;transform:translateY(20px);transition:opacity .8s,transform .9s cubic-bezier(.2,.7,.2,1)}
+  .arrivals.in .na-title,.arrivals.in .na-intro,.arrivals.in .na-grid li{opacity:1;transform:none}
+  .arrivals.in .na-title{transition-delay:.35s}.arrivals.in .na-intro{transition-delay:.45s}
+  .arrivals.in .na-grid li:nth-child(1){transition-delay:.55s}.arrivals.in .na-grid li:nth-child(2){transition-delay:.63s}
+  .arrivals.in .na-grid li:nth-child(3){transition-delay:.71s}.arrivals.in .na-grid li:nth-child(4){transition-delay:.79s}
+
+  /* ---------- container 3: shop (scrolls inside, between header and footer) ---------- */
+  .shop-page{padding:0}
+  .scroller{position:absolute;top:150px;bottom:84px;left:0;right:0;overflow-y:auto;overscroll-behavior:contain;
+    padding:0 var(--gutter) 24px;scrollbar-width:thin;scrollbar-color:#d0d0d0 transparent;
+    -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 20px,#000 calc(100% - 20px),transparent 100%);
+            mask-image:linear-gradient(to bottom,transparent 0,#000 20px,#000 calc(100% - 20px),transparent 100%)}
+  .shop-title{font-weight:400;font-size:clamp(30px,3vw,46px);letter-spacing:.12em;line-height:1.2;text-align:center;padding-top:8px}
+  /* filter: a button under the title; the choices slide down only when it is clicked */
+  .filter{max-width:1000px;margin:clamp(16px,3vh,28px) auto 0}
+  .filter-bar{display:flex;justify-content:flex-end}
+  .filter-btn{display:inline-flex;align-items:center;gap:10px;background:#d9d9d9;border-radius:8px;padding:9px 34px;font-size:15px;letter-spacing:.1em;transition:background .25s}
+  .filter-btn:hover{background:#c9c9c9}
+  .filter-btn svg{width:18px;height:14px}
+  .filter-btn svg .k{transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+  .filter-btn[aria-expanded="true"] svg .k1{transform:translateX(5px)}
+  .filter-btn[aria-expanded="true"] svg .k2{transform:translateX(-5px)}
+  .filter-btn[aria-expanded="true"] svg .k3{transform:translateX(4px)}
+  .filter-panel{overflow:hidden}
+  .filter-panel[hidden]{display:block;height:0;visibility:hidden}
+  .filter-form{display:grid;grid-template-columns:auto minmax(0,190px) auto minmax(0,190px) auto;align-items:center;gap:12px 18px;padding:26px 0 8px;justify-content:center}
+  .filter-form label{font-size:15px;letter-spacing:.08em;padding-right:4px}
+  .filter-form label.gap{padding-left:44px}
+  .filter-form select{-webkit-appearance:none;appearance:none;width:100%;height:32px;border:1px solid #111;border-radius:0;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23111' stroke-width='1.2'/%3E%3C/svg%3E") no-repeat right 10px center/12px 8px;
+    font:inherit;font-size:14px;letter-spacing:.04em;padding:0 30px 0 10px;color:#111;cursor:pointer}
+  .filter-form select:focus-visible{outline:2px solid #111;outline-offset:2px}
+  .filter-actions{grid-column:5;grid-row:1 / span 2;margin-left:56px;display:flex;flex-direction:column;gap:10px}
+  .filter-apply,.filter-reset{border-radius:8px;padding:10px 46px;font-size:15px;letter-spacing:.1em;transition:background .25s,border-color .25s}
+  .filter-apply{background:#d9d9d9}
+  .filter-apply:hover{background:#c9c9c9}
+  /* Reset: appears under Apply once results are filtered */
+  .filter-reset{background:#fff;border:1px solid #cfcfcf;animation:resetIn .45s cubic-bezier(.2,.7,.2,1)}
+  .filter-reset:hover{border-color:#111}
+  .filter-reset[hidden]{display:none}
+  @keyframes resetIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+  .filter-note{text-align:center;font-size:14px;letter-spacing:.06em;color:#555;margin-top:18px;min-height:1px}
+  .shop-grid li[hidden]{display:none}
+  .shop-grid{list-style:none;max-width:1000px;margin:clamp(24px,4vh,40px) auto 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:44px 36px;transition:opacity .35s}
+  .shop-grid.swap{opacity:0}
+  .pgn{display:flex;align-items:center;justify-content:center;gap:14px;margin:56px 0 12px}
+  .pgn ol{list-style:none;display:flex;gap:8px}
+  .pgn ol button{display:block;width:11px;height:11px;border-radius:50%;background:#d9d9d9;border:1px solid #d9d9d9;transition:background .3s,border-color .3s,transform .3s}
+  .pgn ol button:hover{transform:scale(1.2)}
+  .pgn ol button[aria-current="true"]{background:#ececec;border-color:#555}
+  .pgn .arr{font-size:24px;line-height:1;padding:2px 6px;transition:opacity .3s,transform .3s}
+  .pgn .arr:disabled{opacity:.2;cursor:default}
+  .pgn #pgn-prev:not(:disabled):hover{transform:translateX(-3px)}
+  .pgn #pgn-next:not(:disabled):hover{transform:translateX(3px)}
+  .shop-page .shop-title,.shop-page .shop-grid li{opacity:0;transform:translateY(20px);transition:opacity .8s,transform .9s cubic-bezier(.2,.7,.2,1)}
+  .shop-page.in .shop-title,.shop-page.in .shop-grid li{opacity:1;transform:none}
+  .shop-page.in .shop-title{transition-delay:.35s}
+  .shop-page.in .shop-grid li{transition-delay:.5s}
+
+  /* ---------- product pop-up: opens over a blurred page ---------- */
+  .pm{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:4vh 4vw;
+    background:rgba(255,255,255,.35);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+    opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s .45s}
+  .pm.open{opacity:1;visibility:visible;transition:opacity .45s ease}
+  .pm-panel{position:relative;width:min(1040px,100%);background:#fff;box-shadow:0 24px 80px rgba(0,0,0,.12);
+    transform:translateY(24px) scale(.97);transition:transform .55s cubic-bezier(.2,.7,.2,1)}
+  .pm-body{max-height:92vh;overflow-y:auto;overscroll-behavior:contain;padding:64px 56px 56px;scrollbar-width:thin;scrollbar-color:#d0d0d0 transparent}
+  .pm.open .pm-panel{transform:none}
+  .pm-close{position:absolute;top:14px;right:16px;width:40px;height:40px;display:grid;place-items:center;z-index:2;background:#fff;border-radius:50%}
+  .pm-close svg{width:26px;height:26px;transition:transform .4s}
+  .pm-close:hover svg{transform:rotate(90deg)}
+  .pm-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px;align-items:start}
+  .pm-img{aspect-ratio:1;background:#f6f4f0;overflow:hidden}
+  .pm-img img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .3s}
+  .pm-title{font-weight:400;font-size:clamp(26px,2.4vw,34px);letter-spacing:.1em;line-height:1.2}
+  .pm-price{font-size:18px;margin-top:8px;letter-spacing:.06em}
+  .pm-desc{font-size:15px;line-height:1.55;letter-spacing:.02em;margin-top:16px;color:#333}
+  .pm-buy{display:flex;align-items:center;gap:14px;margin-top:26px}
+  .qty{display:flex;align-items:center;border:1px solid #cfcfcf;border-radius:6px;height:40px}
+  .qty button{width:36px;height:100%;font-size:18px}
+  .qty output{min-width:28px;text-align:center;font-size:15px}
+  .pm-add{flex:1;max-width:220px;height:40px;background:#d9d9d9;border-radius:6px;font-size:15px;letter-spacing:.08em;transition:background .25s}
+  .pm-add:hover{background:#c9c9c9}
+  .pm-save{width:36px;height:40px;display:grid;place-items:center}
+  .pm-save svg{width:18px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;transition:fill .25s}
+  .pm-save[aria-pressed="true"] svg{fill:currentColor}
+  .pm-acc{margin-top:30px;border-top:1px solid #ddd}
+  .pm-acc details{border-bottom:1px solid #ddd}
+  .pm-acc summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:14px 2px;font-size:15px;letter-spacing:.08em}
+  .pm-acc summary::-webkit-details-marker{display:none}
+  .pm-acc summary:hover{color:#555}
+  .pm-pl{position:relative;width:12px;height:12px;flex:none}
+  .pm-pl::before,.pm-pl::after{content:"";position:absolute;left:0;right:0;top:50%;height:1.5px;margin-top:-.75px;background:currentColor;
+    transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+  .pm-pl::after{transform:rotate(90deg)}
+  .pm-acc details.is-open .pm-pl::after{transform:rotate(0deg)}
+  .pm-acc details.is-open .pm-pl::before{transform:rotate(180deg)}
+  .acc-c{overflow:hidden}
+  .pm-acc details p{font-size:14px;line-height:1.55;color:#444;padding:0 14px 16px}
+  .pm h3{font-weight:400;font-size:17px;letter-spacing:.1em;margin:48px 0 16px}
+  .pm-likes{list-style:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+  .pm-like{display:block;aspect-ratio:1;background:#f6f4f0;overflow:hidden}
+  .pm-like img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+  .pm-like:hover img{transform:scale(1.05)}
+  /* "You may like" pager: only on tablet / phone, where the row swipes sideways */
+  .pm-lpg{display:none;align-items:center;justify-content:center;gap:14px;margin-top:18px}
+  .pm-lpg ol{list-style:none;display:flex;gap:8px}
+  .pm-lpg ol button{display:block;width:11px;height:11px;border-radius:50%;background:#d9d9d9;border:1px solid #d9d9d9;transition:background .3s,border-color .3s,transform .3s}
+  .pm-lpg ol button[aria-current="true"]{background:#ececec;border-color:#555}
+  .pm-lpg .arr{font-size:24px;line-height:1;padding:2px 6px;transition:opacity .3s,transform .3s}
+  .pm-lpg .arr:disabled{opacity:.2;cursor:default}
+  .pm-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:48px}
+  .pm-gallery img{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:#f6f4f0}
+  .cart-badge{position:absolute;top:-7px;right:-9px;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:#111;color:#fff;
+    font-size:10px;line-height:16px;text-align:center;transform:scale(0);transition:transform .3s cubic-bezier(.2,.7,.2,1.4)}
+  .cart-badge.show{transform:scale(1)}
+  .tools a{position:relative}
+
+  /* visible to screen readers only */
+  .screen-reader-text{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* ---------- container 4: newsletter ---------- */
+  .news{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-top:150px;padding-bottom:220px}
+  .news-title{font-weight:400;font-size:clamp(30px,3vw,46px);letter-spacing:.12em;line-height:1.2}
+  .news-intro{max-width:36em;margin:24px auto 0;font-size:clamp(15px,1.25vw,19px);line-height:1.45;letter-spacing:.04em}
+  .news-form{display:flex;flex-direction:column;align-items:center;margin-top:28px;width:100%}
+  .news-form input{width:min(380px,100%);height:44px;border:1px solid #555;border-radius:0;padding:0 12px;font:inherit;font-size:16px;letter-spacing:.06em;
+    background:#fff;color:#111;outline:none;transition:border-color .25s,box-shadow .25s}
+  .news-form input::placeholder{color:#777}
+  .news-form input:focus{border-color:#111;box-shadow:0 0 0 1px #111}
+  .news-form input[aria-invalid="true"]{border-color:#9b2c2c;box-shadow:0 0 0 1px #9b2c2c}
+  .news-btn{margin-top:24px;background:#d9d9d9;padding:11px 46px;font-size:15px;letter-spacing:.1em;transition:background .25s}
+  .news-btn:hover{background:#c9c9c9}
+  .news-msg{min-height:1.5em;margin-top:16px;font-size:14px;letter-spacing:.06em;color:#555}
+  .news-msg.err{color:#9b2c2c}
+  .news .news-title,.news .news-intro,.news .news-form{opacity:0;transform:translateY(20px);transition:opacity .8s,transform .9s cubic-bezier(.2,.7,.2,1)}
+  .news.in .news-title,.news.in .news-intro,.news.in .news-form{opacity:1;transform:none}
+  .news.in .news-title{transition-delay:.35s}.news.in .news-intro{transition-delay:.45s}.news.in .news-form{transition-delay:.55s}
+
+  /* ---------- extra pages: account, cart, checkout ----------
+     They open over the sliding pages, between the fixed header and footer, and scroll inside. */
+  .view{position:fixed;inset:0;z-index:9;background:#fff;opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s .45s}
+  .view.open{opacity:1;visibility:visible;transition:opacity .45s ease}
+  .view .scroller{padding-bottom:64px}
+  .v-in{max-width:1000px;margin:0 auto;opacity:0;transform:translateY(20px);transition:opacity .6s,transform .7s cubic-bezier(.2,.7,.2,1)}
+  .view.open .v-in{opacity:1;transform:none;transition:opacity .8s .15s,transform .9s .15s cubic-bezier(.2,.7,.2,1)}
+  /* the page dots and arrows belong to the four sliding pages; they step aside on these pages */
+  .dots,.pager{transition:opacity .4s,visibility .4s}
+  body.viewing .dots,body.viewing .pager{opacity:0;visibility:hidden}
+  .v-title{font-weight:400;font-size:clamp(30px,3vw,46px);letter-spacing:.12em;line-height:1.2;text-align:center;padding-top:8px}
+  .v-sub{text-align:center;font-size:15px;letter-spacing:.06em;margin-top:10px;color:#333}
+  .v-sub a{text-decoration:underline;text-underline-offset:3px}
+  .v-sub a:hover{color:#555}
+  .v-h{font-weight:400;font-size:clamp(22px,1.8vw,28px);letter-spacing:.1em;line-height:1.2;margin-bottom:16px}
+  .fld{display:flex;flex-direction:column;gap:6px;min-width:0}
+  .fld label{font-size:15px;letter-spacing:.08em}
+  .fld small{font-size:12px;color:#777;letter-spacing:.04em}
+  .f-err{font-size:12px;color:#9b2c2c;letter-spacing:.04em;line-height:1.4}
+  .fld input,.fld textarea,.promo input{width:100%;height:40px;border:1px solid #555;border-radius:0;padding:0 12px;font:inherit;font-size:16px;letter-spacing:.04em;
+    background:#fff;color:#111;outline:none;transition:border-color .25s,box-shadow .25s}
+  .fld textarea{height:170px;padding:10px 12px;resize:vertical;line-height:1.45}
+  .fld input::placeholder{color:#999}
+  .fld input:focus,.fld textarea:focus,.promo input:focus{border-color:#111;box-shadow:0 0 0 1px #111}
+  .view [aria-invalid="true"]{border-color:#9b2c2c!important;box-shadow:0 0 0 1px #9b2c2c!important}
+  .btn{display:inline-block;background:#d9d9d9;padding:11px 46px;font-size:15px;letter-spacing:.1em;text-align:center;transition:background .25s,opacity .25s}
+  .btn:hover{background:#c9c9c9}
+  .btn:disabled{opacity:.45;cursor:default;background:#d9d9d9}
+  .v-msg{min-height:1.5em;margin-top:14px;font-size:14px;letter-spacing:.05em;color:#555;line-height:1.45}
+  .v-msg.err{color:#9b2c2c}
+  fieldset{border:0;min-width:0}
+
+  /* login / register */
+  .acct{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,8vw,116px);padding-top:clamp(8px,3vh,32px)}
+  .acct form{display:flex;flex-direction:column;gap:18px}
+  .acct .v-h{margin-bottom:0}
+  .acct .btn{align-self:center;min-width:160px;margin-top:22px}
+  .acct .v-msg{text-align:center;margin-top:0}
+
+  /* cart */
+  .cart,.co-bottom{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,7vw,90px);align-items:start}
+  .cart{margin-top:clamp(14px,3vh,30px)}
+  .c-list,.o-list{list-style:none;display:flex;flex-direction:column;gap:22px}
+  .c-item{display:grid;grid-template-columns:80px minmax(0,1fr) auto;gap:22px;align-items:start;transition:opacity .3s,transform .3s}
+  .c-item.leaving{opacity:0;transform:translateX(-16px)}
+  .c-item img,.o-item img{width:80px;aspect-ratio:1;object-fit:cover;background:#f6f4f0;display:block}
+  .c-name{display:flex;align-items:center;gap:14px;font-size:16px;letter-spacing:.08em}
+  .c-del{display:grid;place-items:center;width:22px;height:22px;color:#e53935;transition:transform .25s}
+  .c-del:hover{transform:scale(1.15)}
+  .c-del svg{width:13px;height:15px}
+  .c-qt{font-size:13px;color:#555;letter-spacing:.06em;margin:6px 0 10px}
+  .step{display:inline-flex;align-items:stretch;height:26px}
+  .step button{width:26px;background:#d9d9d9;font-size:14px;transition:background .25s}
+  .step button:hover{background:#c9c9c9}
+  .step output{width:30px;display:grid;place-items:center;font-size:13px;border:1px solid #d9d9d9}
+  .c-price{font-size:16px;letter-spacing:.06em}
+  .c-empty{font-size:16px;letter-spacing:.06em;line-height:1.5}
+  .c-empty .btn{margin-top:22px}
+  .sum .v-h{margin-bottom:12px}
+  .sum-l{display:grid;grid-template-columns:1fr auto;gap:13px 20px;font-size:15px;letter-spacing:.06em;padding:0 6px 12px;border-bottom:1px solid #111}
+  .sum-l dd{text-align:right}
+  .sum-t{display:flex;justify-content:flex-end;gap:18px;padding:10px 6px 0;font-size:17px;letter-spacing:.1em}
+  .promo{display:flex;align-items:center;gap:12px;margin-top:52px;font-size:15px;letter-spacing:.06em}
+  .promo label{white-space:nowrap}
+  .promo input{height:32px;flex:1;min-width:0;max-width:200px;font-size:14px;text-transform:uppercase}
+  .promo button{background:#d9d9d9;padding:6px 18px;font-size:13px;letter-spacing:.08em;transition:background .25s}
+  .promo button:hover{background:#c9c9c9}
+  .promo + .v-msg{margin-top:8px;font-size:13px}
+  .sum .wide{display:block;width:min(100%,280px);margin:36px auto 0}
+
+  /* checkout */
+  .co{margin-top:clamp(22px,4vh,40px)}
+  .co-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px 28px}
+  .w1{grid-column:span 2}.w2{grid-column:span 3}.w3{grid-column:1 / -1}
+  .co-checks{margin:34px 0 20px;display:flex;flex-direction:column;gap:12px}
+  .chk{display:inline-flex;align-items:center;gap:12px;font-size:15px;letter-spacing:.08em;cursor:pointer;align-self:flex-start}
+  .chk input{-webkit-appearance:none;appearance:none;width:15px;height:15px;border:1px solid #555;margin:0;display:grid;place-items:center;cursor:pointer;flex:none;background:#fff}
+  .chk input::after{content:"";width:9px;height:9px;background:#111;transform:scale(0);transition:transform .25s cubic-bezier(.2,.7,.2,1.4)}
+  .chk input:checked::after{transform:scale(1)}
+  .chk input:focus-visible{outline:2px solid #111;outline-offset:2px}
+  /* the extra forms that drop down under a ticked box */
+  .drop{overflow:hidden}
+  .drop[hidden]{display:block;height:0;visibility:hidden}
+  .drop-in{padding:10px 0 18px 27px}
+  .drop-in .v-h{font-size:20px;margin-bottom:14px}
+  .pay-h{margin-top:56px}
+  .pay-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 28px;max-width:760px}
+  .card-f{grid-column:span 3}
+  .card-in{position:relative}
+  .card-in input{padding-right:148px}
+  .brands{position:absolute;right:6px;top:50%;transform:translateY(-50%);display:flex;gap:4px;pointer-events:none}
+  .brands svg{width:31px;height:20px;display:block;transition:opacity .25s}
+  .brands[data-brand] svg{opacity:.22}
+  .brands[data-brand="visa"] .b-visa,.brands[data-brand="mc"] .b-mc,.brands[data-brand="disc"] .b-disc,.brands[data-brand="amex"] .b-amex{opacity:1}
+  .pay-grid .s1{grid-column:span 1}
+  .co-bottom{margin-top:64px}
+  .o-item{display:grid;grid-template-columns:64px minmax(0,1fr);gap:22px;align-items:center;font-size:15px;letter-spacing:.08em}
+  .o-item img{width:64px}
+  .o-item small{display:block;font-size:13px;color:#555;margin-top:6px}
+  .co-bottom .sum .wide{width:100%;margin-top:36px;padding:13px 20px}
+  .co-bottom .v-msg{text-align:center}
+  /* thank-you (only after an order) and 404 */
+  .msg-page{max-width:820px;margin:0 auto;padding-top:clamp(30px,10vh,100px);font-size:clamp(15px,1.2vw,17px);line-height:1.5;letter-spacing:.06em}
+  .msg-page p{margin-top:20px}
+  .msg-page .v-title{padding-top:0}
+  .thanks{text-align:center}
+  .thanks .v-title{margin-bottom:28px}
+  .lost{max-width:700px}
+  .lost .v-title{text-align:left;margin-bottom:24px}
+  .lost a{text-decoration:underline;text-underline-offset:3px}
+  .lost a:hover{color:#555}
+
+  /* ---------- hamburger menu (every page) ---------- */
+  .menu-btn{width:22px;height:16px;display:flex;flex-direction:column;justify-content:space-between;margin-left:6px}
+  .menu-btn span{display:block;height:1.6px;background:currentColor;transition:transform .3s}
+  .menu-btn:hover span:nth-child(2){transform:translateX(-3px)}
+  /* mega menu: black full-screen panel. Opens with a curtain wiping down from the top,
+     then the four columns rise in one after another; closing reverses it. */
+  .mm{position:fixed;inset:0;z-index:30;background:#000;color:#fff;overflow-y:auto;
+    clip-path:inset(0 0 100% 0);visibility:hidden;
+    transition:clip-path .75s cubic-bezier(.77,0,.18,1),visibility 0s .75s}
+  .mm.open{clip-path:inset(0 0 0 0);visibility:visible;transition:clip-path .75s cubic-bezier(.77,0,.18,1)}
+  .mm .logo,.mm nav,.mm .search{z-index:31;background:#000}
+  .mm .search input{border-bottom-color:#bbb;color:#fff}
+  .mm .search input:focus{border-bottom-color:#fff}
+  .mm .search-note{color:#aaa;z-index:31}
+  .mm-close{position:fixed;z-index:31;top:34px;right:3%;width:28px;height:28px;display:grid;place-items:center}
+  .mm-close svg{width:20px;height:20px;transition:transform .4s ease}
+  .mm-close:hover svg{transform:rotate(90deg)}
+  .mm-body{min-height:100%;padding:200px var(--gutter) 64px;display:flex;flex-direction:column}
+  .mm-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
+  .mm-col h2{font-weight:400;font-size:clamp(24px,2.1vw,31px);letter-spacing:.1em;margin-bottom:20px}
+  .mm-tog{font:inherit;letter-spacing:inherit;color:inherit;cursor:default;pointer-events:none;display:flex;align-items:center;justify-content:space-between;width:100%;text-align:left}
+  .mm-tog .pm-pl,.mm-main,.mm-arr{display:none}
+  .mm-col ul[hidden]{display:none}
+  .mm-col ul{list-style:none;display:flex;flex-direction:column;gap:15px;padding-left:14px;font-size:18px;letter-spacing:.1em}
+  .mm-col a,.mm-all{position:relative}
+  .mm-col a::after,.mm-all::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .3s}
+  .mm-col a:hover::after,.mm-all:hover::after{transform:scaleX(1)}
+  .mm-all{align-self:center;margin-top:auto;padding-top:64px;font-size:18px;letter-spacing:.1em}
+  .mm-col,.mm-all{opacity:0;transform:translateY(22px);transition:opacity .25s,transform .25s}
+  .mm.open .mm-col,.mm.open .mm-all{opacity:1;transform:none;transition:opacity .7s,transform .8s cubic-bezier(.2,.7,.2,1)}
+  .mm.open .mm-col:nth-child(1){transition-delay:.3s}
+  .mm.open .mm-col:nth-child(2){transition-delay:.35s}.mm.open .mm-col:nth-child(3){transition-delay:.43s}
+  .mm.open .mm-col:nth-child(4){transition-delay:.51s}.mm.open .mm-col:nth-child(5){transition-delay:.59s}
+  .mm.open .mm-all{transition-delay:.7s}
+  .shop{display:inline-block;background:#d9d9d9;border-radius:6px;padding:11px 26px;font-size:15px;letter-spacing:.06em;transition:background .25s}
   .shop:hover{background:#c9c9c9}
 
-  @media (max-width:820px){
-    .logo{top:16px;left:16px;font-size:30px}
-    nav{top:112px;left:16px;right:40px;gap:0;justify-content:space-between;font-size:12px}
-    .tools{top:24px;right:16px}
-    .search{top:64px;right:16px}
-    .dots{top:150px;right:16px}
-    .pager{right:16px;bottom:92px;font-size:11px}
-    .pager .lbl{display:none !important}
-    .hero{flex-direction:column;justify-content:center;text-align:center;padding:150px 40px 110px;gap:18px}
-    .hero img{height:min(36vh,300px)}
-    .foot{height:76px;padding:0 16px;grid-template-columns:1fr;grid-template-rows:auto auto;justify-items:center;align-content:center;gap:8px;font-size:11px}
+  /* ---------- medium screens: footer stacks centred ---------- */
+  @media (max-width:1100px) and (min-width:821px){
+    .filter-form{grid-template-columns:auto minmax(0,190px) auto minmax(0,190px)}
+    .filter-actions{grid-column:1 / -1;grid-row:auto;margin:6px auto 0;flex-direction:row}
+  }
+  @media (max-width:1100px){
+    .foot{height:106px;padding:0 16px;grid-template-columns:1fr;grid-template-rows:auto auto;justify-items:center;align-content:center;gap:8px;font-size:11px}
     .foot ul{gap:16px}
+    .foot .policies{flex-wrap:wrap;justify-content:center;gap:4px 14px;font-size:10px}
+    .foot .mid{gap:7px}
     .foot .social{display:none}
-    .hero .copy{max-width:none}
-    .hero h1{white-space:normal}
+    .pager{bottom:124px}
+    .hero{padding-bottom:132px}
+    .cdots{bottom:124px}
+    .mm-cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 32px}
+    .arrivals{padding-bottom:132px}
+    .scroller{bottom:106px}
+    .news{padding-bottom:180px}
+  }
+  /* tablets and phones: people swipe, so the up/down arrows and counter are hidden */
+  @media (max-width:1024px){
+    .pager{display:none}
+  }
+  @media (max-width:820px){
+    /* --top: where page content starts, just under the two-line logo */
+    :root{--gutter:40px;--top:clamp(112px,22vw,176px)}
+    .logo{top:clamp(18px,4vw,34px);left:clamp(20px,6vw,56px);font-size:clamp(34px,7vw,52px)}
+    nav{top:112px;left:50%;transform:translateX(-50%);gap:clamp(22px,6vw,40px);font-size:14px}
+    /* tablet & phone header (per design): logo, account, cart, hamburger only.
+       The menu links and Search live in the hamburger menu, so they're hidden from the page header. */
+    body > nav,body > .search,body > .search-note{display:none}
+    .tools{top:clamp(26px,5vw,44px);right:clamp(16px,5vw,44px)}
+    .search{top:64px;right:16px;font-size:14px}
+    .search input{width:150px}
+    .search-note{top:92px;right:16px}
+    .tools svg{width:18px;height:18px}
+    .dots{top:clamp(108px,21vw,160px);right:16px}
+    .pager{right:16px;bottom:118px;font-size:11px}
+    .pager .lbl{display:none !important}
+    /* carousel (per tablet/phone design): big product image on top, then title, text and Shop Now.
+       The image takes the room that's left, so long descriptions never push into the footer. */
+    .hero{padding-top:var(--top);padding-bottom:150px}
+    .slide{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:clamp(14px,3vh,30px);padding-bottom:18px}
+    .slide .media{flex:0 1 calc(var(--h) * .85);min-height:0;height:auto;width:100%}
+    .slide img{height:100%;max-height:100%}
+    .slide .copy{flex:none;max-width:min(560px,100%)}
+    .slide .ttl{white-space:normal;font-size:clamp(19px,3.6vw,28px)}
+    .slide .ttl.stack span{white-space:nowrap}
+    .slide p{font-size:clamp(13px,2vw,15px);letter-spacing:.06em;margin:clamp(10px,2vh,18px) auto clamp(16px,3vh,30px)}
+    .cdots{bottom:126px}
+    .tools{gap:14px}
+    /* new arrivals: cards become a row you swipe sideways */
+    /* new arrivals (tablet / phone design): phones 2 x 2, tablets 3 on top + 1 centred below.
+       --c is the card size: it follows the screen width but also shrinks on short screens,
+       so the cards always fit above the footer. */
+    .arrivals{padding-top:var(--top);padding-bottom:126px;padding-left:24px;padding-right:24px;justify-content:flex-start;
+      --c:clamp(84px,min(36vw,calc((100vh - 560px) / 2)),170px)}
+    .na-title{font-size:clamp(24px,4.6vw,36px);margin-top:clamp(0px,2vh,16px)}
+    .na-intro{font-size:clamp(13px,2vw,15px);margin-top:12px;max-width:40em}
+    .na-grid{max-width:none;width:auto;grid-template-columns:repeat(2,var(--c));justify-content:center;gap:14px 22px;margin-top:clamp(16px,3vh,32px)}
+    .na-grid .card{font-size:13px;gap:3px;letter-spacing:.06em}
+    .na-grid .card .ph{margin-bottom:4px}
+    .scroller{top:calc(var(--top) - 6px);padding:0 24px 20px}
+    .shop-grid{grid-template-columns:repeat(2,minmax(0,132px));justify-content:center;gap:26px clamp(28px,14vw,64px)}
+    .shop-grid .card{font-size:13px;gap:3px}
+    .filter-bar{justify-content:center}
+    .filter-form{grid-template-columns:auto minmax(0,1fr);gap:10px 14px;padding-top:20px}
+    .filter-form label.gap{padding-left:0}
+    .filter-actions{grid-column:1 / -1;grid-row:auto;margin:8px 0 0}
+    .pgn{margin-top:36px;gap:10px}
+    .pm{padding:0}
+    .pm-panel{height:100vh;height:100dvh;box-shadow:none}
+    .pm-body{max-height:none;height:100%;padding:56px 20px 40px}
+    .pm-close{top:8px;right:8px}
+    .pm-top{grid-template-columns:1fr;gap:24px}
+    /* "You may like": a row of 6 you swipe left / right, with « dots » under it */
+    .pm-likes{display:flex;gap:4%;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;overscroll-behavior-x:contain}
+    .pm-likes::-webkit-scrollbar{display:none}
+    .pm-likes li{flex:0 0 40%;scroll-snap-align:start}
+    .pm-lpg{display:flex}
+    .pm-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:32px}
+    .news{padding-top:var(--top);padding-bottom:140px}
+    .news-intro{font-size:15px;margin-top:16px}
+    /* tablets keep the two columns of the design, just tighter */
+    .acct,.cart,.co-bottom{gap:36px}
+    .c-item{grid-template-columns:64px minmax(0,1fr) auto;gap:14px}
+    .c-item img{width:64px}
+    .co-grid,.pay-grid{gap:16px 20px}
+    .drop-in{padding-left:0}
+    .promo{margin-top:36px;flex-wrap:wrap}
+    /* mega menu (tablet / phone design): one-line logo + X, search across, then dropdowns */
+    .mm .logo{position:absolute;top:22px;left:24px;font-size:22px;line-height:1.2;background:none}
+    .mm .logo br{display:none}
+    .mm nav{display:none}
+    .mm .search{position:absolute;top:70px;left:24px;right:24px;background:none}
+    .mm .search input{flex:1;width:auto}
+    .mm .search-note{position:absolute;top:100px;left:24px;right:auto}
+    .mm-close{top:20px;right:16px}
+    .mm-close svg{width:22px;height:22px}
+    .mm-body{padding:124px 24px 40px}
+    .mm-cols{grid-template-columns:1fr;gap:4px}
+    .mm-main{display:block}
+    .mm-col h2{font-size:clamp(19px,3vw,24px);margin:0}
+    .mm-tog{pointer-events:auto;cursor:pointer;padding:10px 0}
+    .mm-tog .pm-pl{display:block;width:11px;height:11px;margin-right:2px}
+    .mm-tog[aria-expanded="true"] .pm-pl::after{transform:rotate(0deg)}
+    .mm-tog[aria-expanded="true"] .pm-pl::before{transform:rotate(180deg)}
+    .mm-col ul{gap:12px;padding:4px 0 12px 16px;font-size:clamp(15px,2.2vw,18px);letter-spacing:.06em;overflow:hidden}
+    .mm-all{align-self:stretch;display:flex;justify-content:space-between;align-items:center;margin-top:4px;padding:10px 0 0;font-size:clamp(19px,3vw,24px)}
+    .mm-all::after{display:none}
+    .mm-arr{display:block;font-size:17px;margin-right:2px;transition:transform .3s}
+    .mm-all:hover .mm-arr{transform:translateX(4px)}
+  }
+  /* product pop-up on tablets (per design): big image, details centred under it,
+     "You may like" swipes sideways, then the 6 images one under another */
+  @media (min-width:601px) and (max-width:820px){
+    .pm-body{padding:64px 44px 48px}
+    .pm-info{width:min(520px,100%);margin:8px auto 0}
+    .pm-acc{margin-left:-24px;margin-right:-24px}
+    .pm-likes li{flex-basis:22%}
+    .pm-gallery{grid-template-columns:1fr;gap:40px;margin:56px auto 0;width:88%}
+  }
+  /* tablets (portrait): new arrivals in 3 + 1 */
+  @media (min-width:601px) and (max-width:820px){
+    .arrivals{--c:clamp(110px,min(25vw,calc((100vh - 620px) / 2)),230px)}
+    .na-grid{grid-template-columns:repeat(3,var(--c));gap:22px 36px}
+    .na-grid li:nth-child(4){grid-column:2}
+    .na-grid .card{font-size:14px}
+    .shop-grid{grid-template-columns:repeat(3,minmax(0,190px));gap:34px clamp(28px,6vw,56px)}
+    .shop-grid .card{font-size:14px}
+  }
+  /* short phones (e.g. iPhone SE): new arrivals tightens up so all four cards stay above the footer */
+  @media (max-width:600px) and (max-height:740px){
+    .arrivals{--c:clamp(72px,min(36vw,calc((100vh - 560px) / 2)),170px)}
+    .na-title{font-size:24px;margin-top:0}
+    .na-intro{font-size:12px;line-height:1.35;margin-top:8px}
+    .na-grid{gap:10px 20px;margin-top:14px}
+    .na-grid .card{font-size:11px}
+  }
+  /* phones: login, cart and checkout stack into one column */
+  @media (max-width:600px){
+    /* product pop-up on phones (per design): details slightly indented, "You may like" shows ~3.5
+       products you swipe through, then the 6 images one under another */
+    .pm-info{padding:0 12px}
+    .pm-acc{margin:30px -12px 0}
+    .pm-likes li{flex-basis:22%}
+    .pm-gallery{grid-template-columns:1fr;gap:24px;margin:40px auto 0;width:90%}
+    .acct,.cart,.co-bottom{grid-template-columns:1fr;gap:48px}
+    .co-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    .w1{grid-column:span 1}.w2,.w3,.co-grid .em{grid-column:1 / -1}
+    .pay-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    .card-f{grid-column:1 / -1}
+    .card-in input{padding-right:118px}
+    .brands svg{width:24px;height:16px}
   }
   @media (prefers-reduced-motion:reduce){
-    .track,.hero img,.hero .copy{transition:none}
+    .track,.carousel,.slide img,.slide .copy,.mm,.mm.open,.mm-col,.mm-all,.arrivals *,.shop-page *,.pm,.pm.open,.pm-panel,.news *,.view,.view.open,.v-in,.view.open .v-in,.c-item{transition:none}
+    .filter-reset{animation:none}
   }
 </style>
 </head>
@@ -91,19 +561,104 @@
 
 <nav aria-label="Main">
   <a href="#" data-go="0">Home</a>
-  <a href="#">Shop</a>
-  <a href="#">New Arrivals</a>
+  <a href="#" data-go="2">Shop</a>
+  <a href="#" data-go="1">New Arrivals</a>
   <a href="#">Sale</a>
 </nav>
 
 <div class="tools">
-  <a href="#" aria-label="Account"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="7" r="5"/><path d="M2 23c0-5.5 4.5-9.5 10-9.5s10 4 10 9.5Z"/></svg></a>
-  <a href="#" aria-label="Cart"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M0 2h4l.9 3.5H24l-3 10H7.4L4.3 4.3 3.7 4H0Z"/><circle cx="9" cy="20" r="2"/><circle cx="18" cy="20" r="2"/></svg></a>
+  <a href="#account" aria-label="Account"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="7" r="5"/><path d="M2 23c0-5.5 4.5-9.5 10-9.5s10 4 10 9.5Z"/></svg></a>
+  <a href="#cart" aria-label="Cart"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M0 2h4l.9 3.5H24l-3 10H7.4L4.3 4.3 3.7 4H0Z"/><circle cx="9" cy="20" r="2"/><circle cx="18" cy="20" r="2"/></svg></a>
+  <button class="menu-btn" id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mm"><span></span><span></span><span></span></button>
 </div>
 
-<form class="search" role="search" onsubmit="return false">
-  <input type="search" aria-label="Search"><span>Search</span>
+<form class="search" role="search" id="search">
+  <input type="search" id="search-q" aria-label="Search products" autocomplete="off">
+  <button type="submit">Search</button>
 </form>
+<p class="search-note" id="search-note" role="status"></p>
+
+<div class="mm" id="mm" role="dialog" aria-modal="true" aria-label="Shop menu" inert>
+  <a class="logo" href="#" data-go="0">The<br> Bare</a>
+  <nav aria-label="Main">
+    <a href="#" data-go="0">Home</a>
+    <a href="#" data-go="2">Shop</a>
+    <a href="#" data-go="1">New Arrivals</a>
+    <a href="#">Sale</a>
+  </nav>
+  <button class="mm-close" id="menu-close" type="button" aria-label="Close menu">
+    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3l14 14M17 3 3 17"/></svg>
+  </button>
+  <form class="search" role="search">
+    <input type="search" aria-label="Search products" autocomplete="off">
+    <button type="submit">Search</button>
+  </form>
+  <p class="search-note" role="status"></p>
+
+  <div class="mm-body">
+    <div class="mm-cols">
+      <div class="mm-col mm-main">
+        <h2><button class="mm-tog" type="button" aria-expanded="false" aria-controls="mml-main">Main Menu<span class="pm-pl" aria-hidden="true"></span></button></h2>
+        <ul id="mml-main">
+          <li><a href="#" data-go="0">Home</a></li>
+          <li><a href="#" data-go="2">Shop</a></li>
+          <li><a href="#" data-go="1">New Arrivals</a></li>
+          <li><a href="#">Sale</a></li>
+        </ul>
+      </div>
+      <div class="mm-col">
+        <h2><button class="mm-tog" type="button" aria-expanded="false" aria-controls="mml-body">Body<span class="pm-pl" aria-hidden="true"></span></button></h2>
+        <ul id="mml-body">
+          <li><a href="#">Bar</a></li>
+          <li><a href="#">Butter &amp; Cream</a></li>
+          <li><a href="#">Lotion</a></li>
+          <li><a href="#">Oil</a></li>
+          <li><a href="#">Polish</a></li>
+          <li><a href="#">Scrub</a></li>
+          <li><a href="#">Spray</a></li>
+          <li><a href="#">Wash</a></li>
+        </ul>
+      </div>
+      <div class="mm-col">
+        <h2><button class="mm-tog" type="button" aria-expanded="false" aria-controls="mml-hand">Hand<span class="pm-pl" aria-hidden="true"></span></button></h2>
+        <ul id="mml-hand">
+          <li><a href="#">Cream</a></li>
+          <li><a href="#">Sanitizer</a></li>
+          <li><a href="#">Soap Bar</a></li>
+          <li><a href="#">Liquid Soap</a></li>
+        </ul>
+      </div>
+      <div class="mm-col">
+        <h2><button class="mm-tog" type="button" aria-expanded="false" aria-controls="mml-face">Face<span class="pm-pl" aria-hidden="true"></span></button></h2>
+        <ul id="mml-face">
+          <li><a href="#">Cleanser</a></li>
+          <li><a href="#">Eye Cream</a></li>
+          <li><a href="#">Exfoliator</a></li>
+          <li><a href="#">Mist</a></li>
+          <li><a href="#">Moisturizer</a></li>
+          <li><a href="#">Serum</a></li>
+          <li><a href="#">Toner</a></li>
+          <li><a href="#">Makeup Remover</a></li>
+          <li><a href="#">Mask</a></li>
+        </ul>
+      </div>
+      <div class="mm-col">
+        <h2><button class="mm-tog" type="button" aria-expanded="false" aria-controls="mml-accessories">Accessories<span class="pm-pl" aria-hidden="true"></span></button></h2>
+        <ul id="mml-accessories">
+          <li><a href="#">Bath Brushes</a></li>
+          <li><a href="#">Bath Sponges</a></li>
+          <li><a href="#">Bath Towel</a></li>
+          <li><a href="#">Face Towel</a></li>
+          <li><a href="#">Headbands</a></li>
+          <li><a href="#">Loofahs</a></li>
+          <li><a href="#">Shower Mitts</a></li>
+          <li><a href="#">Washcloths</a></li>
+        </ul>
+      </div>
+    </div>
+    <a class="mm-all" href="#" data-go="2">Shop All<span class="mm-arr" aria-hidden="true">&gt;</span></a>
+  </div>
+</div>
 
 <ol class="dots" aria-label="Pages"></ol>
 
@@ -112,7 +667,7 @@
     <svg viewBox="0 0 16 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 27V2M1.5 8.5 8 2l6.5 6.5"/></svg>
     <span class="lbl">Previous Page</span>
   </button>
-  <div class="count" aria-live="polite"><span id="count">01 / 05</span></div>
+  <div class="count" aria-live="polite"><span id="count">01 / 04</span></div>
   <button class="nxt" type="button" aria-label="Next page">
     <span class="lbl">Next Page</span>
     <svg viewBox="0 0 16 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1v25M1.5 19.5 8 26l6.5-6.5"/></svg>
@@ -120,35 +675,407 @@
 </div>
 
 <main class="track" id="track">
-  <section class="hero" aria-label="The Bare Body Lotion">
-    <img src="images/front.webp" alt="The Bare Body Lotion, 250 ml pump bottle">
-    <div class="copy">
-      <h1>The Bare Body Lotion</h1>
-      <p>Its lightweight, nourishing formula absorbs easily, leaving your skin feeling moisturized, refreshed, and comfortable throughout the day.</p>
-      <a class="shop" href="#">Shop Now</a>
+  <section class="hero" aria-label="Featured products">
+    <div class="carousel" id="carousel" aria-roledescription="carousel" aria-label="Featured products">
+      <div class="slide s-lotion is-active" aria-roledescription="slide" aria-label="1 of 5">
+        <div class="media"><img src="images/carousel/body-lotion.webp" alt="The Bare Body Lotion, 250 ml pump bottle"></div>
+        <div class="copy">
+          <h1 class="ttl">The Bare Body Lotion</h1>
+          <p>Its lightweight, nourishing formula absorbs easily, leaving your skin feeling moisturized, refreshed, and comfortable throughout the day.</p>
+          <a class="shop" href="#" data-go="2">Shop Now</a>
+        </div>
+      </div>
+      <div class="slide s-wash" aria-roledescription="slide" aria-label="2 of 5">
+        <div class="media"><img src="images/carousel/bergamot-hinoki.webp" alt="Bergamot and Hinoki body wash, 450 ml"></div>
+        <div class="copy">
+          <h2 class="ttl stack"><span>Bergamot &amp; Hinoki</span><span>X</span><span>The Bare</span></h2>
+          <p>A refreshing blend of bright Bergamot and Hinoki, created for a clean, refreshing everyday experience. Gently cleanses while leaving your skin feeling soft, nourished, and comfortable.</p>
+          <a class="shop" href="#" data-go="2">Shop Now</a>
+        </div>
+      </div>
+      <div class="slide s-soap" aria-roledescription="slide" aria-label="3 of 5">
+        <div class="media"><img src="images/carousel/earth-oath-soap.webp" alt="Three stacked handcrafted soap bars"></div>
+        <div class="copy">
+          <h2 class="ttl">The Bare Earth &amp; Oath</h2>
+          <p>Give your skin the gentle care it deserves with our handcrafted soap collection. Made for a refreshing cleanse, leaving your skin feeling soft and smooth.</p>
+          <a class="shop" href="#" data-go="2">Shop Now</a>
+        </div>
+      </div>
+      <div class="slide s-kit" aria-roledescription="slide" aria-label="4 of 5">
+        <div class="media"><img src="images/carousel/pure-bath-kit.webp" alt="Bath kit: bath salt, wooden brush, pumice stone, towel and soap on a ceramic dish"></div>
+        <div class="copy">
+          <h2 class="ttl">Pure Bath Kit</h2>
+          <p>Complete your self-care ritual with The Bare Bath Essentials Set. Featuring thoughtfully selected bath accessories and everyday essentials to make your bathing experience more relaxing and refreshing.</p>
+          <a class="shop" href="#" data-go="2">Shop Now</a>
+        </div>
+      </div>
+      <div class="slide s-cream" aria-roledescription="slide" aria-label="5 of 5">
+        <div class="media"><img src="images/carousel/face-cream.webp" alt="The Bare Face Cream, 50 ml jar"></div>
+        <div class="copy">
+          <h2 class="ttl">The Bare Face Cream</h2>
+          <p>Give your skin the care it deserves with THE BARE Face Cream. Enjoy lasting hydration and a soft, smooth complexion with a nourishing formula made for your everyday skincare routine.</p>
+          <a class="shop" href="#" data-go="2">Shop Now</a>
+        </div>
+      </div>
+    </div>
+    <ol class="cdots" id="cdots" aria-label="Choose product"></ol>
+  </section>
+  <!-- container 2: new arrivals -->
+  <section class="arrivals" aria-labelledby="na-title">
+    <h2 id="na-title" class="na-title">New Arrivals</h2>
+    <p class="na-intro">Discover the latest additions to THE BARE. Explore our newest skincare and body care essentials, thoughtfully designed to bring comfort and care to your daily routine. Find your new favorites and make every self-care moment a little more special.</p>
+    <ul class="na-grid">
+      <li><a class="card" href="#"><span class="ph"><img src="images/product-placeholder.webp" alt="Product image placeholder" loading="lazy"></span><span class="pt">Product Title</span><span class="pp">$20</span></a></li>
+      <li><a class="card" href="#"><span class="ph"><img src="images/product-placeholder.webp" alt="Product image placeholder" loading="lazy"></span><span class="pt">Product Title</span><span class="pp">$10</span></a></li>
+      <li><a class="card" href="#"><span class="ph"><img src="images/product-placeholder.webp" alt="Product image placeholder" loading="lazy"></span><span class="pt">Product Title</span><span class="pp">$18</span></a></li>
+      <li><a class="card" href="#"><span class="ph"><img src="images/product-placeholder.webp" alt="Product image placeholder" loading="lazy"></span><span class="pt">Product Title</span><span class="pp">$35</span></a></li>
+    </ul>
+  </section>
+  <!-- container 3: shop. It scrolls inside; at the very end it moves on to the next page -->
+  <section class="shop-page" aria-labelledby="shop-title">
+    <div class="scroller" id="shop-scroll">
+      <h2 id="shop-title" class="shop-title">Shop</h2>
+      <div class="filter">
+        <div class="filter-bar">
+          <button class="filter-btn" id="filter-btn" type="button" aria-expanded="false" aria-controls="filter-panel">
+            <svg viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true">
+              <path d="M1 2h16M1 7h16M1 12h16"/>
+              <path class="k k1" d="M6 .5v3"/><path class="k k2" d="M12 5.5v3"/><path class="k k3" d="M8 10.5v3"/>
+            </svg>
+            Filter
+          </button>
+        </div>
+        <div class="filter-panel" id="filter-panel" hidden>
+          <form class="filter-form" id="filter-form">
+            <label for="f-cat">Categories</label>
+            <select id="f-cat" name="category">
+              <option value="">All</option><option>Body</option><option>Hand</option><option>Face</option><option>Accessories</option>
+            </select>
+            <label for="f-vol" class="gap">Volume</label>
+            <select id="f-vol" name="volume">
+              <option value="">All</option><option>50 ml</option><option>250 ml</option><option>450 ml</option>
+            </select>
+            <label for="f-brand">Brand</label>
+            <select id="f-brand" name="brand">
+              <option value="">All</option><option>The Bare</option><option>Bergamot &amp; Hinoki</option>
+            </select>
+            <label for="f-price" class="gap">Price</label>
+            <select id="f-price" name="price">
+              <option value="">All</option><option value="0-15">Under $15</option><option value="15-25">$15 – $25</option><option value="25-999">Over $25</option>
+            </select>
+            <div class="filter-actions">
+              <button class="filter-apply" type="submit">Apply</button>
+              <button class="filter-reset" id="filter-reset" type="button" hidden>Reset</button>
+            </div>
+          </form>
+        </div>
+        <p class="filter-note" id="filter-note" aria-live="polite"></p>
+      </div>
+      <ul class="shop-grid" id="shop-grid">
+          <li><a class="card" href="#"><span class="ph"><img src="images/product-placeholder.webp" alt="Product image placeholder" loading="lazy"></span><span class="pt">Product Title</span><span class="pp">$20</span></a></li>
+          <li><a class="card" href="#"><span class="ph"><img src="images/product-placeholder.webp" alt="Product image placeholder" loading="lazy"></span><span class="pt">Product Title</span><span class="pp">$10</span></a></li>
+          <li><a class="card" href="#"><span class="ph"><img src="images/product-placeholder.webp" alt="Product image placeholder" loading="lazy"></span><span class="pt">Product Title</span><span class="pp">$18</span></a></li>
+          <li><a class="card" href="#"><span class="ph"><img src="images/product-placeholder.webp" alt="Product image placeholder" loading="lazy"></span><span class="pt">Product Title</span><span class="pp">$35</span></a></li>
+          <li><a class="card" href="#"><span class="ph"><img src="images/product-placeholder.webp" alt="Product image placeholder" loading="lazy"></span><span class="pt">Product Title</span><span class="pp">$20</span></a></li>
+          <li><a class="card" href="#"><span class="ph"><img src="images/product-placeholder.webp" alt="Product image placeholder" loading="lazy"></span><span class="pt">Product Title</span><span class="pp">$10</span></a></li>
+          <li><a class="card" href="#"><span class="ph"><img src="images/product-placeholder.webp" alt="Product image placeholder" loading="lazy"></span><span class="pt">Product Title</span><span class="pp">$18</span></a></li>
+          <li><a class="card" href="#"><span class="ph"><img src="images/product-placeholder.webp" alt="Product image placeholder" loading="lazy"></span><span class="pt">Product Title</span><span class="pp">$35</span></a></li>
+          <li><a class="card" href="#"><span class="ph"><img src="images/product-placeholder.webp" alt="Product image placeholder" loading="lazy"></span><span class="pt">Product Title</span><span class="pp">$20</span></a></li>
+          <li><a class="card" href="#"><span class="ph"><img src="images/product-placeholder.webp" alt="Product image placeholder" loading="lazy"></span><span class="pt">Product Title</span><span class="pp">$10</span></a></li>
+          <li><a class="card" href="#"><span class="ph"><img src="images/product-placeholder.webp" alt="Product image placeholder" loading="lazy"></span><span class="pt">Product Title</span><span class="pp">$18</span></a></li>
+          <li><a class="card" href="#"><span class="ph"><img src="images/product-placeholder.webp" alt="Product image placeholder" loading="lazy"></span><span class="pt">Product Title</span><span class="pp">$35</span></a></li>
+          <li><a class="card" href="#"><span class="ph"><img src="images/product-placeholder.webp" alt="Product image placeholder" loading="lazy"></span><span class="pt">Product Title</span><span class="pp">$20</span></a></li>
+          <li><a class="card" href="#"><span class="ph"><img src="images/product-placeholder.webp" alt="Product image placeholder" loading="lazy"></span><span class="pt">Product Title</span><span class="pp">$10</span></a></li>
+          <li><a class="card" href="#"><span class="ph"><img src="images/product-placeholder.webp" alt="Product image placeholder" loading="lazy"></span><span class="pt">Product Title</span><span class="pp">$18</span></a></li>
+          <li><a class="card" href="#"><span class="ph"><img src="images/product-placeholder.webp" alt="Product image placeholder" loading="lazy"></span><span class="pt">Product Title</span><span class="pp">$35</span></a></li>
+          <li><a class="card" href="#"><span class="ph"><img src="images/product-placeholder.webp" alt="Product image placeholder" loading="lazy"></span><span class="pt">Product Title</span><span class="pp">$20</span></a></li>
+          <li><a class="card" href="#"><span class="ph"><img src="images/product-placeholder.webp" alt="Product image placeholder" loading="lazy"></span><span class="pt">Product Title</span><span class="pp">$10</span></a></li>
+          <li><a class="card" href="#"><span class="ph"><img src="images/product-placeholder.webp" alt="Product image placeholder" loading="lazy"></span><span class="pt">Product Title</span><span class="pp">$18</span></a></li>
+          <li><a class="card" href="#"><span class="ph"><img src="images/product-placeholder.webp" alt="Product image placeholder" loading="lazy"></span><span class="pt">Product Title</span><span class="pp">$35</span></a></li>
+          <li><a class="card" href="#"><span class="ph"><img src="images/product-placeholder.webp" alt="Product image placeholder" loading="lazy"></span><span class="pt">Product Title</span><span class="pp">$20</span></a></li>
+          <li><a class="card" href="#"><span class="ph"><img src="images/product-placeholder.webp" alt="Product image placeholder" loading="lazy"></span><span class="pt">Product Title</span><span class="pp">$10</span></a></li>
+          <li><a class="card" href="#"><span class="ph"><img src="images/product-placeholder.webp" alt="Product image placeholder" loading="lazy"></span><span class="pt">Product Title</span><span class="pp">$18</span></a></li>
+          <li><a class="card" href="#"><span class="ph"><img src="images/product-placeholder.webp" alt="Product image placeholder" loading="lazy"></span><span class="pt">Product Title</span><span class="pp">$35</span></a></li>
+      </ul>
+      <div class="pgn" role="navigation" aria-label="Shop pages">
+        <button class="arr" id="pgn-prev" type="button" aria-label="Previous products">&laquo;</button>
+        <ol id="pgn-dots"></ol>
+        <button class="arr" id="pgn-next" type="button" aria-label="More products">&raquo;</button>
+      </div>
     </div>
   </section>
-  <!-- containers 2–5: empty for now, ready for their content -->
-  <section aria-label="Page 2"></section>
-  <section aria-label="Page 3"></section>
-  <section aria-label="Page 4"></section>
-  <section aria-label="Page 5"></section>
+  <!-- container 4: newsletter -->
+  <section class="news" aria-labelledby="news-title">
+    <h2 id="news-title" class="news-title">Stay in Touch</h2>
+    <p class="news-intro">Stay connected with The Bare! Subscribe to our newsletter for the latest product launches, exclusive offers, skincare tips, and special promotions. Be the first to discover what's new and enjoy a little extra care in your inbox.</p>
+    <form class="news-form" id="news-form" novalidate>
+      <label class="screen-reader-text" for="news-email">Email address</label>
+      <input id="news-email" name="email" type="email" placeholder="Enter your email here..." autocomplete="email" required>
+      <button class="news-btn" type="submit">Sign up Now</button>
+      <p class="news-msg" id="news-msg" role="status" aria-live="polite"></p>
+    </form>
+  </section>
 </main>
+
+<!-- ===== extra pages: open from the account / cart icons (#account, #cart, #checkout) ===== -->
+<div class="view" id="v-account" role="region" aria-label="Login or register" inert>
+  <div class="scroller">
+    <div class="v-in acct">
+      <form id="login-form" novalidate aria-labelledby="login-h">
+        <h2 class="v-h" id="login-h">Login</h2>
+        <div class="fld"><label for="li-user">Username</label><input id="li-user" name="username" autocomplete="username" required></div>
+        <div class="fld"><label for="li-pass">Password</label><input id="li-pass" name="password" type="password" autocomplete="current-password" required></div>
+        <button class="btn" type="submit">Login</button>
+        <p class="v-msg" role="status" aria-live="polite"></p>
+      </form>
+      <form id="register-form" novalidate aria-labelledby="register-h">
+        <h2 class="v-h" id="register-h">Register</h2>
+        <div class="fld"><label for="rg-user">Username</label><input id="rg-user" name="username" autocomplete="username" required></div>
+        <div class="fld"><label for="rg-email">Email Address</label><input id="rg-email" name="email" type="email" autocomplete="email" required></div>
+        <div class="fld"><label for="rg-pass">Password</label><input id="rg-pass" name="password" type="password" autocomplete="new-password" data-rule="pw" required><small>At least 8 characters</small></div>
+        <button class="btn" type="submit">Register</button>
+        <p class="v-msg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div class="view" id="v-cart" role="region" aria-labelledby="cart-title" inert>
+  <div class="scroller">
+    <div class="v-in">
+      <h2 class="v-title" id="cart-title">Cart</h2>
+      <div class="cart">
+        <div>
+          <h3 class="v-h">Your Cart</h3>
+          <ul class="c-list" id="cart-list"></ul>
+          <div class="c-empty" id="cart-empty" hidden>
+            <p>Your cart is empty.</p>
+            <a class="btn" href="#" data-go="2">Continue Shopping</a>
+          </div>
+        </div>
+        <div class="sum">
+          <h3 class="v-h">Order Summary</h3>
+          <dl class="sum-l">
+            <dt>Subtotal</dt><dd data-sum="sub">$0</dd>
+            <dt>Discount Promo</dt><dd data-sum="disc">$0</dd>
+            <dt>Delivery Fee</dt><dd data-sum="del">$0</dd>
+            <dt>Tax</dt><dd data-sum="tax">$0</dd>
+          </dl>
+          <p class="sum-t"><span>Total:</span><span data-sum="total">$0</span></p>
+          <form class="promo" id="promo-form" novalidate>
+            <label for="promo-code">Promo Code</label>
+            <input id="promo-code" name="code" autocomplete="off">
+            <button type="submit">Apply</button>
+          </form>
+          <p class="v-msg" id="promo-msg" role="status" aria-live="polite"></p>
+          <button class="btn wide" id="to-checkout" type="button">Checkout</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="view" id="v-checkout" role="region" aria-labelledby="co-title" inert>
+  <div class="scroller">
+    <div class="v-in">
+      <h2 class="v-title" id="co-title">Checkout</h2>
+      <p class="v-sub">Already have an account? <a href="#account">Login here</a></p>
+      <form class="co" id="co-form" novalidate>
+        <div class="co-grid">
+          <div class="fld w2"><label for="co-first">First Name:</label><input id="co-first" name="first" autocomplete="given-name" required></div>
+          <div class="fld w2"><label for="co-last">Last Name:</label><input id="co-last" name="last" autocomplete="family-name" required></div>
+          <div class="fld w3"><label for="co-street">Street Address:</label><input id="co-street" name="street" autocomplete="address-line1" required></div>
+          <div class="fld w3"><label for="co-apt">Apartment, suite, unit, etc. (optional)</label><input id="co-apt" name="apt" autocomplete="address-line2"></div>
+          <div class="fld w1"><label for="co-city">City:</label><input id="co-city" name="city" autocomplete="address-level2" required></div>
+          <div class="fld w1"><label for="co-prov">Province:</label><input id="co-prov" name="province" autocomplete="address-level1" required></div>
+          <div class="fld w1"><label for="co-country">Country:</label><input id="co-country" name="country" autocomplete="country-name" required></div>
+          <div class="fld w1"><label for="co-zip">Zip Code:</label><input id="co-zip" name="zip" autocomplete="postal-code" required></div>
+          <div class="fld w1"><label for="co-phone">Phone Number:</label><input id="co-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" data-rule="phone" required></div>
+          <div class="fld w1 em"><label for="co-email">Email address:</label><input id="co-email" name="email" type="email" autocomplete="email" required></div>
+        </div>
+
+        <div class="co-checks">
+          <label class="chk"><input type="checkbox" id="co-acct" aria-controls="acct-drop" aria-expanded="false"> Create an account?</label>
+          <fieldset class="drop" id="acct-drop" hidden disabled>
+            <legend class="screen-reader-text">New account</legend>
+            <div class="drop-in co-grid">
+              <div class="fld w2"><label for="co-pass">Choose a password:</label><input id="co-pass" name="password" type="password" autocomplete="new-password" data-rule="pw" required><small>At least 8 characters</small></div>
+            </div>
+          </fieldset>
+          <label class="chk"><input type="checkbox" id="co-ship" aria-controls="ship-drop" aria-expanded="false"> Ship to a different address?</label>
+          <fieldset class="drop" id="ship-drop" hidden disabled>
+            <legend class="screen-reader-text">Delivery address</legend>
+            <div class="drop-in">
+              <h3 class="v-h">Delivery Address</h3>
+              <div class="co-grid">
+                <div class="fld w2"><label for="sh-first">First Name:</label><input id="sh-first" name="ship-first" autocomplete="shipping given-name" required></div>
+                <div class="fld w2"><label for="sh-last">Last Name:</label><input id="sh-last" name="ship-last" autocomplete="shipping family-name" required></div>
+                <div class="fld w3"><label for="sh-street">Street Address:</label><input id="sh-street" name="ship-street" autocomplete="shipping address-line1" required></div>
+                <div class="fld w3"><label for="sh-apt">Apartment, suite, unit, etc. (optional)</label><input id="sh-apt" name="ship-apt" autocomplete="shipping address-line2"></div>
+                <div class="fld w1"><label for="sh-city">City:</label><input id="sh-city" name="ship-city" autocomplete="shipping address-level2" required></div>
+                <div class="fld w1"><label for="sh-prov">Province:</label><input id="sh-prov" name="ship-province" autocomplete="shipping address-level1" required></div>
+                <div class="fld w1"><label for="sh-country">Country:</label><input id="sh-country" name="ship-country" autocomplete="shipping country-name" required></div>
+                <div class="fld w1"><label for="sh-zip">Zip Code:</label><input id="sh-zip" name="ship-zip" autocomplete="shipping postal-code" required></div>
+                <div class="fld w1"><label for="sh-phone">Phone Number:</label><input id="sh-phone" name="ship-phone" type="tel" inputmode="tel" autocomplete="shipping tel" maxlength="16" data-rule="phone" required></div>
+              </div>
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="fld"><label for="co-notes">Order Notes (optional):</label><textarea id="co-notes" name="notes"></textarea></div>
+
+        <h3 class="v-h pay-h">Payment Details</h3>
+        <div class="pay-grid">
+          <div class="fld card-f"><label for="co-card">Card Number:</label>
+            <div class="card-in">
+              <input id="co-card" name="card" inputmode="numeric" autocomplete="cc-number" placeholder="1234 5678 9012 3456" data-rule="card" required>
+              <span class="brands" id="brands" aria-hidden="true">
+                  <svg class="b-visa" viewBox="0 0 32 20"><rect x=".5" y=".5" width="31" height="19" rx="2" fill="#fff" stroke="#ccc"/><text x="16" y="13.6" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" font-style="italic" fill="#1a1f71">VISA</text></svg>
+                  <svg class="b-mc" viewBox="0 0 32 20"><rect x=".5" y=".5" width="31" height="19" rx="2" fill="#fff" stroke="#ccc"/><circle cx="13" cy="10" r="6" fill="#eb001b"/><circle cx="19" cy="10" r="6" fill="#f79e1b" fill-opacity=".85"/></svg>
+                  <svg class="b-disc" viewBox="0 0 32 20"><rect x=".5" y=".5" width="31" height="19" rx="2" fill="#fff" stroke="#ccc"/><text x="16" y="11.6" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="5.4" font-weight="700" fill="#111">DISCOVER</text><rect x="4" y="14.2" width="24" height="1.6" fill="#f58220"/></svg>
+                  <svg class="b-amex" viewBox="0 0 32 20"><rect width="32" height="20" rx="2" fill="#2e77bc"/><text x="16" y="13" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="7.4" font-weight="700" fill="#fff">AMEX</text></svg>
+                </span>
+            </div>
+          </div>
+          <div class="fld s1"><label for="co-exp">Expiration</label><input id="co-exp" name="exp" inputmode="numeric" autocomplete="cc-exp" placeholder="MM/YY" maxlength="7" data-rule="exp" required></div>
+          <div class="fld s1"><label for="co-cvc">CVC</label><input id="co-cvc" name="cvc" inputmode="numeric" autocomplete="cc-csc" placeholder="CVC" data-rule="cvc" required></div>
+          <div class="fld s1"><label for="co-bzip">Zip Code</label><input id="co-bzip" name="billing-zip" autocomplete="billing postal-code" required></div>
+          <div class="fld s1"><label for="co-bcountry">Country</label><input id="co-bcountry" name="billing-country" autocomplete="billing country-name" required></div>
+        </div>
+
+        <div class="co-bottom">
+          <div>
+            <h3 class="v-h">Your Order</h3>
+            <ul class="o-list" id="order-list"></ul>
+          </div>
+          <div class="sum">
+            <h3 class="v-h">Order Summary</h3>
+            <dl class="sum-l">
+            <dt>Subtotal</dt><dd data-sum="sub">$0</dd>
+            <dt>Discount Promo</dt><dd data-sum="disc">$0</dd>
+            <dt>Delivery Fee</dt><dd data-sum="del">$0</dd>
+            <dt>Tax</dt><dd data-sum="tax">$0</dd>
+          </dl>
+          <p class="sum-t"><span>Total:</span><span data-sum="total">$0</span></p>
+            <button class="btn wide" id="place-order" type="submit">Place Order</button>
+            <p class="v-msg" id="co-msg" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- thank-you: only shown right after an order goes through -->
+<div class="view" id="v-thanks" role="region" aria-labelledby="thanks-title" inert>
+  <div class="scroller">
+    <div class="v-in msg-page thanks">
+      <h2 class="v-title" id="thanks-title">Thank you for Your Order!</h2>
+      <p>Your order has been successfully placed! Thank you for choosing The Bare. We're excited to prepare your items and bring a little extra care to your everyday routine.</p>
+      <p>You will receive an email confirmation with your order details.<br>Stay tuned for shipping updates!<br>Thank you for shopping with The Bare!</p>
+    </div>
+  </div>
+</div>
+
+<!-- 404: any address the site doesn't know -->
+<div class="view" id="v-404" role="region" aria-labelledby="lost-title" inert>
+  <div class="scroller">
+    <div class="v-in msg-page lost">
+      <h2 class="v-title" id="lost-title">Error 404</h2>
+      <p>Looks like this page has gone missing! The page you're looking for may have been moved, deleted, or is temporarily unavailable.</p>
+      <p>Don't worry, there's still plenty to explore. Head back to <a href="#" data-go="0">The Bare homepage</a> and discover your favorite skincare essentials. Let's get you back to feeling good in your skin!</p>
+    </div>
+  </div>
+</div>
 
 <footer class="foot">
     <span class="copy-r">© 2026 The Bare</span>
-    <ul>
-      <li><a href="#">About</a></li>
-      <li><a href="#">Contact</a></li>
-      <li><a href="#">Shipping &amp; Returns</a></li>
-      <li><a href="#">FAQ</a></li>
-    </ul>
+    <div class="mid">
+      <ul>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Contact</a></li>
+        <li><a href="#">FAQ</a></li>
+      </ul>
+      <ul class="policies" aria-label="Policies">
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+        <li><a href="#">Returns &amp; Exchanges</a></li>
+        <li><a href="#">Shipping Policy</a></li>
+        <li><a href="#">Cookie Policy</a></li>
+      </ul>
+    </div>
     <ul class="social">
       <li><a href="#">Instagram</a></li>
       <li><a href="#">Facebook</a></li>
       <li><a href="#">TikTok</a></li>
     </ul>
   </footer>
+
+<!-- product pop-up (opens when a product is clicked) -->
+<div class="pm" id="pm" role="dialog" aria-modal="true" aria-labelledby="pm-title" inert>
+  <div class="pm-panel" id="pm-panel">
+    <button class="pm-close" id="pm-close" type="button" aria-label="Close product">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg>
+    </button>
+    <div class="pm-body" id="pm-body">
+    <div class="pm-top">
+      <div class="pm-img"><img id="pm-img" src="images/product-placeholder.webp" alt="Product image placeholder"></div>
+      <div class="pm-info">
+        <h2 class="pm-title" id="pm-title">Product Title</h2>
+        <p class="pm-price" id="pm-price">$20</p>
+        <p class="pm-desc">Lorem ipsum dolor sit amet consectetur adipiscing elit est autem amet non quo id iusto optio harum duis corrupti qui et vero non do provident dolor soluta.</p>
+        <div class="pm-buy">
+          <div class="qty">
+            <button type="button" id="qty-minus" aria-label="Fewer">&minus;</button>
+            <output id="qty" aria-live="polite">1</output>
+            <button type="button" id="qty-plus" aria-label="More">+</button>
+          </div>
+          <button class="pm-add" id="pm-add" type="button">Add</button>
+          <button class="pm-save" id="pm-save" type="button" aria-pressed="false" aria-label="Save for later">
+            <svg viewBox="0 0 18 22"><path d="M2 1.5h14v19l-7-5-7 5z"/></svg>
+          </button>
+        </div>
+        <div class="pm-acc">
+          <details>
+            <summary>Ingredients<span class="pm-pl" aria-hidden="true"></span></summary>
+            <div class="acc-c"><p>Lorem ipsum dolor sit amet consectetur adipiscing elit est autem amet non quo id iusto optio harum duis corrupti qui et vero non do provident dolor soluta.</p></div>
+          </details>
+          <details>
+            <summary>Shipping<span class="pm-pl" aria-hidden="true"></span></summary>
+            <div class="acc-c"><p>Orders ship within 2–3 business days. You'll get a tracking link by email once your order is on its way.</p></div>
+          </details>
+          <details>
+            <summary>Exchanges &amp; Returns<span class="pm-pl" aria-hidden="true"></span></summary>
+            <div class="acc-c"><p>Unopened products can be returned or exchanged within 30 days of delivery. See our Returns &amp; Exchanges policy for details.</p></div>
+          </details>
+        </div>
+      </div>
+    </div>
+    <h3>You may like</h3>
+    <ul class="pm-likes">
+      <li><a class="pm-like" href="#" data-title="Product Title" data-price="$20"><img src="images/product-placeholder.webp" alt="Product image placeholder" loading="lazy"></a></li>
+      <li><a class="pm-like" href="#" data-title="Product Title" data-price="$10"><img src="images/product-placeholder.webp" alt="Product image placeholder" loading="lazy"></a></li>
+      <li><a class="pm-like" href="#" data-title="Product Title" data-price="$18"><img src="images/product-placeholder.webp" alt="Product image placeholder" loading="lazy"></a></li>
+      <li><a class="pm-like" href="#" data-title="Product Title" data-price="$35"><img src="images/product-placeholder.webp" alt="Product image placeholder" loading="lazy"></a></li>
+      <li><a class="pm-like" href="#" data-title="Product Title" data-price="$20"><img src="images/product-placeholder.webp" alt="Product image placeholder" loading="lazy"></a></li>
+      <li><a class="pm-like" href="#" data-title="Product Title" data-price="$10"><img src="images/product-placeholder.webp" alt="Product image placeholder" loading="lazy"></a></li>
+    </ul>
+    <div class="pm-lpg" id="lk-pg" role="group" aria-label="More products you may like">
+      <button class="arr" id="lk-prev" type="button" aria-label="Previous products">&laquo;</button>
+      <ol id="lk-dots"></ol>
+      <button class="arr" id="lk-next" type="button" aria-label="More products">&raquo;</button>
+    </div>
+    <div class="pm-gallery">
+      <img src="images/product-placeholder.webp" alt="" loading="lazy">
+      <img src="images/product-placeholder.webp" alt="" loading="lazy">
+      <img src="images/product-placeholder.webp" alt="" loading="lazy">
+      <img src="images/product-placeholder.webp" alt="" loading="lazy">
+      <img src="images/product-placeholder.webp" alt="" loading="lazy">
+      <img src="images/product-placeholder.webp" alt="" loading="lazy">
+    </div>
+    </div>
+  </div>
+</div>
 
 <script>
 (() => {
@@ -160,7 +1087,7 @@
   const count = document.getElementById('count');
   const pad = n => String(n).padStart(2, '0');
   const DURATION = 1000;               // matches the .track transition
-  let index = -1, locked = false;
+  let index = -1, locked = false, ready = false, view = null;   // view: account / cart / checkout when open
   // one indicator dot per section
   const dots = pages.map((_, i) => {
     const li = document.createElement('li');
@@ -180,6 +1107,9 @@
     locked = true;
     setTimeout(() => (locked = false), DURATION + 250);   // ignore leftover trackpad scroll
     track.style.transform = `translateY(${-100 * i}%)`;
+    // the shop always opens at its starting point (the "Shop" title), from above or below
+    const sc = pages[i].querySelector('.scroller');
+    if (sc && !first) { stopGlide(sc); sc.scrollTop = 0; }
     pages.forEach((p, k) => { p.classList.toggle('in', k === i); p.inert = k !== i; });
     dots.forEach((d, k) => d.setAttribute('aria-current', String(k === i)));
     // pager: disable the arrow that has nowhere to go; labels show only at the ends
@@ -188,6 +1118,7 @@
     nextBtn.disabled = last;
     pager.dataset.at = i === 0 ? 'first' : last ? 'last' : 'middle';
     count.textContent = `${pad(i + 1)} / ${pad(pages.length)}`;
+    if (ready) schedule();               // the carousel only runs on page 1
     if (!first) count.animate(
       [{ transform: `translateY(${dir * 100}%)`, opacity: 0 }, { transform: 'none', opacity: 1 }],
       { duration: 550, easing: 'cubic-bezier(.2,.7,.2,1)' });
@@ -197,35 +1128,751 @@
   prevBtn.addEventListener('click', () => go(index - 1));
   nextBtn.addEventListener('click', () => go(index + 1));
   document.querySelectorAll('[data-go]').forEach(a =>
-    a.addEventListener('click', e => { e.preventDefault(); go(+a.dataset.go); }));
+    a.addEventListener('click', e => { e.preventDefault(); leaveView(); go(+a.dataset.go); }));
 
   // mouse wheel / trackpad
+  // a page with a .scroller (the shop) scrolls inside first; only once it is at the
+  // very end (or top) does more scrolling move on to the next (or previous) page
+  const scrollerOf = () => pages[index] && pages[index].querySelector('.scroller');
+  const atEdge = (sc, dir) => dir > 0 ? sc.scrollTop + sc.clientHeight >= sc.scrollHeight - 2 : sc.scrollTop <= 1;
+  let innerMoved = 0;                  // time the shop last scrolled; waits for the scroll to settle
+  document.querySelectorAll('.scroller').forEach(sc => sc.addEventListener('scroll', () => { innerMoved = performance.now(); }, { passive: true }));
+
+  // smooth scrolling for the shop: each wheel turn or key press moves a target, and the
+  // list eases toward it frame by frame, so mouse wheels and trackpads both glide
+  const EASE = 0.1;                      // lower = softer, longer glide
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const glides = new Map();
+  function glideTo(sc, top) {
+    const max = sc.scrollHeight - sc.clientHeight;
+    let g = glides.get(sc);
+    if (!g) { g = { pos: sc.scrollTop, target: sc.scrollTop, raf: 0 }; glides.set(sc, g); }
+    if (!g.raf) g.pos = sc.scrollTop;
+    g.target = Math.max(0, Math.min(max, top));
+    if (reduceMotion) { sc.scrollTop = g.pos = g.target; return; }
+    if (!g.raf) g.raf = requestAnimationFrame(function tick() {
+      g.pos += (g.target - g.pos) * EASE;
+      if (Math.abs(g.target - g.pos) < 0.5) g.pos = g.target;
+      sc.scrollTop = g.pos;
+      innerMoved = performance.now();
+      g.raf = g.pos === g.target ? 0 : requestAnimationFrame(tick);
+    });
+  }
+  const glideBy = (sc, d) => { const g = glides.get(sc); glideTo(sc, (g && g.raf ? g.target : sc.scrollTop) + d); };
+  const stopGlide = sc => { const g = glides.get(sc); if (g && g.raf) { cancelAnimationFrame(g.raf); g.raf = 0; } };
+
   addEventListener('wheel', e => {
+    if (menuOpen || modalOpen) return;
+    if (view) {                          // account / cart / checkout: the page glides, no page change
+      const vs = viewEls[view].querySelector('.scroller');
+      const ta = e.target.closest('textarea');
+      if (ta && ta.scrollHeight > ta.clientHeight) return;
+      e.preventDefault();
+      glideBy(vs, e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? vs.clientHeight : 1));
+      return;
+    }
+    const sc = scrollerOf();
+    if (sc && Math.abs(e.deltaY) > 0) {
+      const dir = e.deltaY > 0 ? 1 : -1;
+      if (!atEdge(sc, dir)) {          // scroll the shop itself (same in every browser)
+        e.preventDefault();
+        const d = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? sc.clientHeight : 1);
+        glideBy(sc, d);
+        innerMoved = performance.now();
+        return;
+      }
+      if (performance.now() - innerMoved < 450) { e.preventDefault(); return; }
+    }
     e.preventDefault();
     if (Math.abs(e.deltaY) < 12) return;
     step(e.deltaY > 0 ? 1 : -1);
   }, { passive: false });
 
-  // touch swipe
-  let y0 = null;
-  addEventListener('touchstart', e => { y0 = e.touches[0].clientY; }, { passive: true });
+  // touch swipe: up/down changes page; left/right on page 1 changes product
+  let y0 = null, x0 = null, scEnd = false, scTop = false;
+  addEventListener('touchstart', e => {
+    y0 = e.touches[0].clientY; x0 = e.touches[0].clientX;
+    const sc = view ? viewEls[view].querySelector('.scroller') : scrollerOf();
+    if (sc) stopGlide(sc);               // a finger on the screen takes over
+    scEnd = !sc || atEdge(sc, 1); scTop = !sc || atEdge(sc, -1);
+  }, { passive: true });
   addEventListener('touchend', e => {
-    if (y0 === null) return;
-    const dy = y0 - e.changedTouches[0].clientY; y0 = null;
+    if (y0 === null || menuOpen || modalOpen || view) { y0 = null; return; }
+    const dy = y0 - e.changedTouches[0].clientY, dx = x0 - e.changedTouches[0].clientX; y0 = null;
+    // in the shop, a swipe only changes page if it started at the very end / top
+    if ((dy > 0 && !scEnd) || (dy < 0 && !scTop)) return;
+    if (index === 0 && Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { show(cur + (dx > 0 ? 1 : -1)); return; }
     if (Math.abs(dy) > 40) step(dy > 0 ? 1 : -1);
   });
 
   // keyboard
   addEventListener('keydown', e => {
-    if (e.target.closest('input')) return;
-    if (['ArrowDown', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); step(1); }
-    if (['ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); step(-1); }
+    if (e.key === 'Escape' && modalOpen) { closeProduct(); return; }
+    if (e.key === 'Escape' && menuOpen) { closeMenu(); return; }
+    if (menuOpen || modalOpen || e.target.closest('input, select, textarea')) return;
+    if (e.key === ' ' && e.target.closest('button, a')) return;
+    if (view) {                          // keys scroll the open page
+      const dn = ['ArrowDown', 'PageDown', ' '].includes(e.key), upk = ['ArrowUp', 'PageUp'].includes(e.key);
+      if (dn || upk) {
+        e.preventDefault();
+        const vs = viewEls[view].querySelector('.scroller');
+        glideBy(vs, (dn ? 1 : -1) * (e.key.startsWith('Arrow') ? 120 : vs.clientHeight * .85));
+      }
+      return;
+    }
+    if (index === 0 && e.key === 'ArrowRight') { show(cur + 1); return; }
+    if (index === 0 && e.key === 'ArrowLeft') { show(cur - 1); return; }
+    const down = ['ArrowDown', 'PageDown', ' '].includes(e.key), up = ['ArrowUp', 'PageUp'].includes(e.key);
+    const sc = scrollerOf();
+    if (sc && (down || up) && !atEdge(sc, down ? 1 : -1)) {
+      e.preventDefault();
+      const amount = e.key.startsWith('Arrow') ? 120 : sc.clientHeight * .85;
+      glideBy(sc, down ? amount : -amount);
+      return;
+    }
+    if (down) { e.preventDefault(); step(1); }
+    if (up) { e.preventDefault(); step(-1); }
     if (e.key === 'Home') go(0);
     if (e.key === 'End') go(pages.length - 1);
   });
 
+  // search (page header and mega menu): no shop to search yet, so the button
+  // focuses the box, and a typed search shows a short note instead of doing nothing
+  document.querySelectorAll('form.search').forEach(form => {
+    const q = form.querySelector('input');
+    const note = form.nextElementSibling;
+    let noteTimer;
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      if (!q.value.trim()) { q.focus(); return; }
+      note.textContent = 'Search will be available once the shop is live.';
+      note.classList.add('show');
+      clearTimeout(noteTimer);
+      noteTimer = setTimeout(() => note.classList.remove('show'), 3000);
+    });
+  });
+
+  // ---------- container 1 carousel: moves on by itself every 7 seconds ----------
+  const AUTO = 7000;
+  const carousel = document.getElementById('carousel');
+  const slides = [...carousel.querySelectorAll('.slide')];
+  const cdotsEl = document.getElementById('cdots');
+  let cur = 0, timer = null, hovering = false;
+  const cdots = slides.map((s, i) => {
+    const li = document.createElement('li');
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('aria-label', 'Show product ' + (i + 1));
+    b.addEventListener('click', () => show(i));
+    li.append(b); cdotsEl.append(li);
+    return b;
+  });
+  function show(n) {
+    n = (n + slides.length) % slides.length;
+    if (n === cur) { schedule(); return; }
+    const last = slides.length - 1;
+    const forward = (n > cur && !(cur === 0 && n === last)) || (cur === last && n === 0);
+    carousel.style.setProperty('--dx', forward ? '48px' : '-48px');
+    const old = slides[cur];
+    old.classList.remove('is-active'); old.classList.add('is-leaving');
+    setTimeout(() => old.classList.remove('is-leaving'), 1100);
+    cur = n;
+    sync();
+    schedule();
+  }
+  function sync() {
+    slides.forEach((s, i) => { s.classList.toggle('is-active', i === cur); s.inert = i !== cur; });
+    cdots.forEach((d, i) => d.setAttribute('aria-current', String(i === cur)));
+  }
+  function schedule() {
+    clearTimeout(timer);
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (index !== 0 || view || menuOpen || modalOpen || hovering || document.hidden || still) return;
+    timer = setTimeout(() => show(cur + 1), AUTO);
+  }
+  // pause while the pointer rests on the product or its text
+  carousel.addEventListener('mouseenter', () => { hovering = true; schedule(); });
+  carousel.addEventListener('mouseleave', () => { hovering = false; schedule(); });
+  document.addEventListener('visibilitychange', schedule);
+  sync();
+
+  // ---------- hamburger -> mega menu ----------
+  const menuBtn = document.getElementById('menu-btn');
+  const mm = document.getElementById('mm');
+  let menuOpen = false;
+  function openMenu() {
+    menuOpen = true; mm.inert = false;
+    mm.scrollTop = 0;
+    resetMmCols();
+    mm.classList.add('open');
+    menuBtn.setAttribute('aria-expanded', 'true');
+    document.getElementById('menu-close').focus({ preventScroll: true });
+    schedule();
+  }
+  function closeMenu() {
+    menuOpen = false; mm.inert = true;
+    mm.classList.remove('open');
+    menuBtn.setAttribute('aria-expanded', 'false');
+    menuBtn.focus({ preventScroll: true });
+    schedule();
+  }
+  menuBtn.addEventListener('click', openMenu);
+  // tablet / phone: Main Menu, Body, Hand, Face and Accessories are dropdowns (one open at a time).
+  // On desktop the lists are always shown, as columns.
+  const mmSmall = matchMedia('(max-width:820px)');
+  const mmTogs = [...mm.querySelectorAll('.mm-tog')];
+  const mmList = b => document.getElementById(b.getAttribute('aria-controls'));
+  function setMmCol(b, open) {
+    const list = mmList(b);
+    b.setAttribute('aria-expanded', String(open));
+    if (list._anim) list._anim.cancel();
+    if (open) list.hidden = false;
+    if (reduceMotion) { list.hidden = !open; return; }
+    list._anim = list.animate(open
+      ? [{ height: '0px', opacity: 0 }, { height: list.scrollHeight + 'px', opacity: 1 }]
+      : [{ height: list.offsetHeight + 'px', opacity: 1 }, { height: '0px', opacity: 0 }],
+      { duration: 420, easing: 'cubic-bezier(.2,.7,.2,1)' });
+    list._anim.onfinish = () => { list._anim = null; if (!open) list.hidden = true; };
+  }
+  mmTogs.forEach(b => b.addEventListener('click', () => {
+    if (!mmSmall.matches) return;
+    const open = b.getAttribute('aria-expanded') !== 'true';
+    mmTogs.forEach(o => { if (o !== b && o.getAttribute('aria-expanded') === 'true') setMmCol(o, false); });
+    setMmCol(b, open);
+  }));
+  // every time the menu opens, all dropdowns start closed
+  function resetMmCols() {
+    mmTogs.forEach(b => {
+      const list = mmList(b);
+      if (list._anim) { list._anim.cancel(); list._anim = null; }
+      b.setAttribute('aria-expanded', 'false');
+      list.hidden = mmSmall.matches;
+    });
+  }
+  mmSmall.addEventListener('change', resetMmCols);
+  resetMmCols();
+  document.getElementById('menu-close').addEventListener('click', closeMenu);
+  mm.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { if (menuOpen) closeMenu(); }));
+
+  // ---------- shop pagination: 7 placeholder pages of products ----------
+  const PAGES = 7;
+  const grid = document.getElementById('shop-grid');
+  const shopScroll = document.getElementById('shop-scroll');
+  const pPrev = document.getElementById('pgn-prev'), pNext = document.getElementById('pgn-next');
+  let shopPage = 0;
+  const pdots = Array.from({ length: PAGES }, (_, i) => {
+    const li = document.createElement('li');
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('aria-label', 'Products page ' + (i + 1));
+    b.addEventListener('click', () => showShop(i));
+    li.append(b); document.getElementById('pgn-dots').append(li);
+    return b;
+  });
+  function syncShop() {
+    pdots.forEach((d, i) => d.setAttribute('aria-current', String(i === shopPage)));
+    pPrev.disabled = shopPage === 0;
+    pNext.disabled = shopPage === PAGES - 1;
+  }
+  function showShop(n) {
+    if (n < 0 || n >= PAGES || n === shopPage) return;
+    shopPage = n;
+    syncShop();
+    grid.classList.add('swap');        // fade the products out, back to the top, fade in
+    setTimeout(() => {
+      glideTo(shopScroll, 0);
+      grid.classList.remove('swap');
+    }, 350);
+  }
+  pPrev.addEventListener('click', () => showShop(shopPage - 1));
+  pNext.addEventListener('click', () => showShop(shopPage + 1));
+  syncShop();
+
+  // ---------- product pop-up ----------
+  const pm = document.getElementById('pm'), pmPanel = document.getElementById('pm-body');
+  const pmImg = document.getElementById('pm-img'), pmTitle = document.getElementById('pm-title'), pmPrice = document.getElementById('pm-price');
+  const qtyOut = document.getElementById('qty'), addBtn = document.getElementById('pm-add'), saveBtn = document.getElementById('pm-save');
+  let modalOpen = false, opener = null, qty = 1, cartCount = 0;
+  // dropdowns (Ingredients, Shipping, Exchanges & Returns): glide open and closed
+  const accs = [...document.querySelectorAll('.pm-acc details')];
+  const ACC_MS = 420, accEase = 'cubic-bezier(.2,.7,.2,1)';
+  function closeAllAccs() { accs.forEach(d => { d.open = false; d.classList.remove('is-open'); }); }
+  accs.forEach(d => {
+    const box = d.querySelector('.acc-c');
+    d.querySelector('summary').addEventListener('click', e => {
+      e.preventDefault();
+      if (box._anim) box._anim.cancel();
+      const opening = !d.classList.contains('is-open');
+      d.classList.toggle('is-open', opening);
+      if (opening) d.open = true;
+      const full = box.scrollHeight;
+      const frames = opening
+        ? [{ height: '0px', opacity: 0 }, { height: full + 'px', opacity: 1 }]
+        : [{ height: box.offsetHeight + 'px', opacity: 1 }, { height: '0px', opacity: 0 }];
+      if (reduceMotion) { if (!opening) d.open = false; return; }
+      box._anim = box.animate(frames, { duration: ACC_MS, easing: accEase });
+      box._anim.onfinish = () => { box._anim = null; if (!opening) d.open = false; };
+    });
+  });
+
+  function fillProduct(title, price, img) {
+    closeAllAccs();
+    pmTitle.textContent = title; pmPrice.textContent = price;
+    pmImg.src = img;
+    qty = 1; qtyOut.textContent = qty;
+    addBtn.textContent = 'Add';
+    saveBtn.setAttribute('aria-pressed', 'false');
+  }
+  function openProduct(from) {
+    const title = from.dataset.title || (from.querySelector('.pt') || {}).textContent || 'Product Title';
+    const price = from.dataset.price || (from.querySelector('.pp') || {}).textContent || '';
+    const img = (from.querySelector('img') || {}).src || pmImg.src;
+    fillProduct(title.trim(), price.trim(), img);
+    if (!modalOpen) opener = from;
+    pmPanel.scrollTo({ top: 0, behavior: modalOpen ? 'smooth' : 'auto' });
+    modalOpen = true; pm.inert = false; pm.classList.add('open');
+    likes.scrollLeft = 0; lkSync();
+    document.getElementById('pm-close').focus({ preventScroll: true });
+    schedule();
+  }
+  function closeProduct() {
+    modalOpen = false; pm.inert = true; pm.classList.remove('open');
+    if (opener) opener.focus({ preventScroll: true });
+    schedule();
+  }
+  // any product card on the site (and "You may like") opens the pop-up
+  document.addEventListener('click', e => {
+    const card = e.target.closest('.card, .pm-like');
+    if (!card) return;
+    e.preventDefault();
+    openProduct(card);
+  });
+  document.getElementById('pm-close').addEventListener('click', closeProduct);
+  pm.addEventListener('click', e => { if (e.target === pm) closeProduct(); });     // click on the blur closes
+  document.getElementById('qty-minus').addEventListener('click', () => { qty = Math.max(1, qty - 1); qtyOut.textContent = qty; });
+  document.getElementById('qty-plus').addEventListener('click', () => { qty = Math.min(99, qty + 1); qtyOut.textContent = qty; });
+  const cartLink = document.querySelector('.tools a[aria-label="Cart"]');
+  const badge = document.createElement('span'); badge.className = 'cart-badge'; cartLink.append(badge);
+  addBtn.addEventListener('click', () => {
+    const title = pmTitle.textContent, price = priceOf(pmPrice.textContent), img = pmImg.getAttribute('src');
+    const same = cart.find(it => it.title === title && it.price === price && it.img === img);
+    if (same) same.qty = Math.min(99, same.qty + qty); else cart.push({ title, price, img, qty });
+    renderCart();
+    addBtn.textContent = 'Added \u2713';
+    setTimeout(() => { addBtn.textContent = 'Add'; }, 1600);
+  });
+  // "You may like" (tablet / phone): swipe the row, or use « dots »; each step moves one product
+  const likes = document.querySelector('.pm-likes');
+  const lkDotsEl = document.getElementById('lk-dots'), lkPrev = document.getElementById('lk-prev'), lkNext = document.getElementById('lk-next');
+  let lkDots = [];
+  const lkStep = () => { const li = likes.children; return li.length > 1 ? li[1].offsetLeft - li[0].offsetLeft : likes.clientWidth; };
+  function lkPages() { return Math.max(1, Math.ceil((likes.scrollWidth - likes.clientWidth - 2) / lkStep()) + 1); }
+  function lkSync() {
+    const n = lkPages();
+    if (n !== lkDots.length) {           // build the dots (screen size decides how many)
+      lkDotsEl.innerHTML = '';
+      lkDots = Array.from({ length: n }, (_, i) => {
+        const li = document.createElement('li'), b = document.createElement('button');
+        b.type = 'button'; b.setAttribute('aria-label', 'Products ' + (i + 1));
+        b.addEventListener('click', () => lkGo(i));
+        li.append(b); lkDotsEl.append(li); return b;
+      });
+    }
+    const max = likes.scrollWidth - likes.clientWidth;
+    const cur = likes.scrollLeft >= max - 2 ? n - 1 : Math.round(likes.scrollLeft / lkStep());
+    lkDots.forEach((d, i) => d.setAttribute('aria-current', String(i === cur)));
+    lkPrev.disabled = likes.scrollLeft <= 2;
+    lkNext.disabled = likes.scrollLeft >= max - 2;
+  }
+  const lkGo = i => likes.scrollTo({ left: Math.min(i * lkStep(), likes.scrollWidth - likes.clientWidth), behavior: reduceMotion ? 'auto' : 'smooth' });
+  const lkCur = () => lkDots.findIndex(d => d.getAttribute('aria-current') === 'true');
+  lkPrev.addEventListener('click', () => lkGo(Math.max(0, lkCur() - 1)));
+  lkNext.addEventListener('click', () => lkGo(lkCur() + 1));
+  likes.addEventListener('scroll', lkSync, { passive: true });
+  addEventListener('resize', lkSync);
+  saveBtn.addEventListener('click', () => {
+    saveBtn.setAttribute('aria-pressed', String(saveBtn.getAttribute('aria-pressed') !== 'true'));
+  });
+
+  // ---------- shop filter: choices slide down from the Filter button ----------
+  const fBtn = document.getElementById('filter-btn'), fPanel = document.getElementById('filter-panel');
+  const fForm = document.getElementById('filter-form'), fNote = document.getElementById('filter-note');
+  let fAnim = null;
+  function toggleFilter(open) {
+    if (fAnim) fAnim.cancel();
+    fBtn.setAttribute('aria-expanded', String(open));
+    if (open) fPanel.hidden = false;
+    const h = fPanel.scrollHeight;
+    if (reduceMotion) { fPanel.hidden = !open; return; }
+    fAnim = fPanel.animate(open
+      ? [{ height: '0px', opacity: 0 }, { height: h + 'px', opacity: 1 }]
+      : [{ height: fPanel.offsetHeight + 'px', opacity: 1 }, { height: '0px', opacity: 0 }],
+      { duration: 450, easing: 'cubic-bezier(.2,.7,.2,1)' });
+    fAnim.onfinish = () => { fAnim = null; if (!open) fPanel.hidden = true; };
+  }
+  fBtn.addEventListener('click', () => toggleFilter(fBtn.getAttribute('aria-expanded') !== 'true'));
+  // the sample products only carry a price, so price is what narrows the list for now;
+  // category, brand and volume are ready for when real products have that information
+  fForm.addEventListener('submit', e => {
+    e.preventDefault();
+    const range = fForm.price.value;
+    let shown = 0;
+    grid.querySelectorAll('li').forEach(li => {
+      const price = parseFloat((li.querySelector('.pp').textContent || '').replace(/[^0-9.]/g, ''));
+      let ok = true;
+      if (range) { const [lo, hi] = range.split('-').map(Number); ok = price >= lo && price < hi; }
+      li.hidden = !ok;
+      if (ok) shown++;
+    });
+    const any = [...fForm.elements].some(el => el.tagName === 'SELECT' && el.value);
+    fNote.textContent = !any ? '' : shown ? `Showing ${shown} product${shown === 1 ? '' : 's'}` : 'No products match these choices.';
+    fReset.hidden = !any;                 // the choices stay open; Reset appears under Apply
+  });
+  // Reset: every choice back to "All", all products back, Reset hides again
+  const fReset = document.getElementById('filter-reset');
+  fReset.addEventListener('click', () => {
+    fForm.reset();
+    grid.querySelectorAll('li').forEach(li => { li.hidden = false; });
+    fNote.textContent = '';
+    fReset.hidden = true;
+    fForm.querySelector('.filter-apply').focus({ preventScroll: true });
+  });
+
+  // ---------- email check used by every email box (newsletter, register, checkout) ----------
+  // A valid address looks like name@gmail.com: a name, one @, and a real domain ending in letters (.com, .ph, .co.uk).
+  // Near-misses of popular providers (gmial.com, yahooo.com, gmail.con) get a "Did you mean ...?" instead of going through.
+  const MAIL_DOMAINS = ['gmail.com', 'yahoo.com', 'ymail.com', 'outlook.com', 'hotmail.com', 'live.com', 'icloud.com',
+    'me.com', 'mail.com', 'aol.com', 'proton.me', 'protonmail.com', 'yahoo.com.ph', 'gmx.com', 'zoho.com'];
+  function editDistance(a, b) {
+    const d = Array.from({ length: a.length + 1 }, (_, i) => [i]);
+    for (let j = 1; j <= b.length; j++) d[0][j] = j;
+    for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++)
+      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    return d[a.length][b.length];
+  }
+  // '' = fine, 'invalid' = not an email address, otherwise a "Did you mean" suggestion
+  function emailProblem(raw) {
+    const v = raw.trim().toLowerCase();
+    const m = v.match(/^([a-z0-9._%+-]+)@([a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,})$/);
+    if (!m) return 'invalid';
+    const [, name, dom] = m;
+    if (/^\.|\.$|\.\./.test(name) || dom.split('.').some(l => l.startsWith('-') || l.endsWith('-'))) return 'invalid';
+    if (MAIL_DOMAINS.includes(dom)) return '';
+    const near = MAIL_DOMAINS.find(d => editDistance(dom, d) <= (d.length < 9 ? 1 : 2));
+    return near ? `Did you mean ${name}@${near}?` : '';
+  }
+
+  // ---------- newsletter: check the email, then thank the visitor ----------
+  // (nothing is sent anywhere yet; connect a mailing service before going live)
+  const newsForm = document.getElementById('news-form');
+  const newsEmail = document.getElementById('news-email'), newsMsg = document.getElementById('news-msg');
+  newsForm.addEventListener('submit', e => {
+    e.preventDefault();
+    const problem = emailProblem(newsEmail.value), ok = !problem;
+    newsEmail.setAttribute('aria-invalid', String(!ok));
+    newsMsg.classList.toggle('err', !ok);
+    if (!ok) {
+      newsMsg.textContent = !newsEmail.value.trim() ? 'Please enter your email address.'
+        : problem === 'invalid' ? 'Please enter a valid email address, like name@gmail.com.' : problem;
+      newsEmail.focus();
+      return;
+    }
+    newsMsg.textContent = 'Thank you for subscribing! Watch your inbox for news from The Bare.';
+    newsForm.reset();
+  });
+  newsEmail.addEventListener('input', () => {
+    if (newsEmail.getAttribute('aria-invalid') === 'true') { newsEmail.removeAttribute('aria-invalid'); newsMsg.textContent = ''; newsMsg.classList.remove('err'); }
+  });
+
+  // =====================================================================
+  // extra pages: Login/Register (account icon), Cart (cart icon), Checkout
+  // Each has its own address (#account, #cart, #checkout) so the browser's Back button works.
+  // =====================================================================
+  const VIEWS = ['account', 'cart', 'checkout', 'thanks', '404'];
+  let ordered = false;                   // the thank-you page only opens after a successful order
+  const viewEls = Object.fromEntries(VIEWS.map(v => [v, document.getElementById('v-' + v)]));
+  function openView(name) {
+    if (view === name) return;
+    VIEWS.forEach(v => { viewEls[v].classList.toggle('open', v === name); viewEls[v].inert = v !== name; });
+    const vs = viewEls[name].querySelector('.scroller');
+    stopGlide(vs); vs.scrollTop = 0;
+    view = name;
+    document.body.classList.add('viewing');
+    track.inert = dotsEl.inert = pager.inert = true;
+    if (menuOpen) closeMenu();
+    if (modalOpen) closeProduct();
+    schedule();
+  }
+  function closeView() {
+    if (!view) return;
+    viewEls[view].classList.remove('open'); viewEls[view].inert = true;
+    view = null;
+    document.body.classList.remove('viewing');
+    track.inert = dotsEl.inert = pager.inert = false;
+    schedule();
+  }
+  // Home / Shop / New Arrivals / logo while a page is open: close it and slide to that page
+  function leaveView() {
+    if (!view) return;
+    history.pushState(null, '', location.pathname + location.search);
+    closeView();
+  }
+  function route() {
+    const h = decodeURIComponent(location.hash.slice(1));
+    if (!h) { closeView(); return; }                       // home
+    if (h === 'thanks' && !ordered) { history.replaceState(null, '', location.pathname + location.search); closeView(); return; }
+    openView(VIEWS.includes(h) && h !== '404' ? h : '404');  // unknown address -> Error 404
+  }
+  addEventListener('hashchange', route);
+  // links that don't go anywhere yet (Sale, footer, menu categories) stay put
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href="#"]');
+    if (a && !a.dataset.go) e.preventDefault();
+  });
+
+  // ---------- form checks shared by login, register, promo and checkout ----------
+  const RULES = {
+    email: v => !emailProblem(v),
+    pw: v => v.length >= 8,
+    card: v => {                        // 13-19 digits that pass the standard card checksum
+      const d = v.replace(/\D/g, '');
+      if (d.length < 13 || d.length > 19) return false;
+      let sum = 0;
+      for (let i = 0; i < d.length; i++) { let n = +d[d.length - 1 - i]; if (i % 2) { n *= 2; if (n > 9) n -= 9; } sum += n; }
+      return sum % 10 === 0;
+    },
+    exp: v => {                         // MM/YY (or MM/YYYY), not in the past
+      const m = v.replace(/\s/g, '').match(/^(\d{1,2})\/?(\d{2}|\d{4})$/);
+      if (!m) return false;
+      const mo = +m[1], yr = m[2].length === 4 ? +m[2] : 2000 + +m[2], now = new Date();
+      return mo >= 1 && mo <= 12 && (yr > now.getFullYear() || (yr === now.getFullYear() && mo >= now.getMonth() + 1));
+    },
+    cvc: v => /^\d{3,4}$/.test(v),
+    phone: v => /^\+?\d{7,15}$/.test(v),  // numbers only (a + in front for international is fine)
+  };
+  function checkForm(form) {
+    let first = null;
+    form.querySelectorAll('[required]').forEach(el => {
+      if (el.matches(':disabled')) { el.removeAttribute('aria-invalid'); return; }   // inside a closed drop-down
+      const v = el.value.trim();
+      const rule = el.dataset.rule || (el.type === 'email' ? 'email' : '');
+      const bad = !v || (rule && !RULES[rule](v));
+      el.setAttribute('aria-invalid', String(!!bad));
+      fieldNote(el, !(bad && v && rule) ? '' : rule === 'email' && emailProblem(v) !== 'invalid' ? emailProblem(v) : FIELD_MSG[rule]);   // say what's wrong right under the field
+      if (bad && !first) first = el;
+    });
+    if (first) first.focus();
+    return !first;
+  }
+  const FIELD_MSG = {
+    email: 'Please enter a valid email address, like name@gmail.com.',
+    pw: 'At least 8 characters, please.',
+    card: 'This card number isn\u2019t valid. Please check the digits.',
+    exp: 'Use MM/YY, and a date that hasn\u2019t passed.',
+    cvc: '3 or 4 digits, from the back of the card.',
+    phone: 'Numbers only, at least 7 digits.',
+  };
+  function fieldNote(el, text) {
+    const fld = el.closest('.fld');
+    if (!fld) return;
+    let n = fld.querySelector('.f-err');
+    if (!text) { if (n) n.remove(); return; }
+    if (!n) { n = document.createElement('p'); n.className = 'f-err'; fld.append(n); }
+    n.textContent = text;
+  }
+  // typing in a field clears its red outline and its note
+  document.addEventListener('input', e => {
+    if (e.target.closest && e.target.closest('.view') && e.target.getAttribute('aria-invalid') === 'true') {
+      e.target.removeAttribute('aria-invalid');
+      fieldNote(e.target, '');
+    }
+  });
+  const say = (el, text, err) => { el.textContent = text; el.classList.toggle('err', !!err); };
+
+  // ---------- login / register (no store accounts yet: checks the fields, then explains) ----------
+  document.getElementById('login-form').addEventListener('submit', e => {
+    e.preventDefault();
+    const f = e.currentTarget, msg = f.querySelector('.v-msg');
+    if (!checkForm(f)) { say(msg, 'Please enter your username and password.', true); return; }
+    say(msg, 'Logging in will work once the store’s accounts are connected.');
+  });
+  document.getElementById('register-form').addEventListener('submit', e => {
+    e.preventDefault();
+    const f = e.currentTarget, msg = f.querySelector('.v-msg');
+    if (!checkForm(f)) {
+      const bad = f.querySelector('[aria-invalid="true"]');
+      say(msg, bad.dataset.rule === 'pw' && bad.value ? 'Your password needs at least 8 characters.'
+        : bad.type === 'email' && bad.value ? 'Please enter a valid email address.' : 'Please fill in every field.', true);
+      return;
+    }
+    say(msg, 'Thank you! Registration will open once the store’s accounts are connected.');
+    f.reset();
+  });
+
+  // ---------- cart ----------
+  const priceOf = t => parseFloat(String(t).replace(/[^0-9.]/g, '')) || 0;
+  const money = n => { n = Math.round(n * 100) / 100; return '$' + (Number.isInteger(n) ? n : n.toFixed(2)); };
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const PH = 'images/product-placeholder.webp';
+  // three sample items so the cart and checkout match the design; remove them once real products are in
+  let cart = [
+    { title: 'Product Title', price: 10, img: PH, qty: 1 },
+    { title: 'Product Title', price: 20, img: PH, qty: 1 },
+    { title: 'Product Title', price: 30, img: PH, qty: 1 },
+  ];
+  const DELIVERY = 10, TAX = 0.08;     // placeholders: flat delivery, 8% tax rounded to the dollar
+  const PROMOS = { BARE10: 0.10 };      // sample promo code: 10% off
+  let promo = null;
+  const cartList = document.getElementById('cart-list'), cartEmpty = document.getElementById('cart-empty');
+  const orderList = document.getElementById('order-list');
+  const toCheckout = document.getElementById('to-checkout'), placeBtn = document.getElementById('place-order');
+  const BIN = '<svg viewBox="0 0 13 15" fill="currentColor" aria-hidden="true"><path d="M4.5 0h4l.5 1.5H13V3H0V1.5h4zM1 4h11l-1 11H2z"/></svg>';
+
+  function totals() {
+    const sub = cart.reduce((s, it) => s + it.price * it.qty, 0);
+    const disc = promo ? Math.round(sub * promo.rate * 100) / 100 : 0;
+    const del = cart.length ? DELIVERY : 0;
+    const tax = Math.round((sub - disc) * TAX);
+    return { sub, disc, del, tax, total: sub - disc + del + tax };
+  }
+  function renderCart() {
+    const count = cart.reduce((s, it) => s + it.qty, 0);
+    badge.textContent = count; badge.classList.toggle('show', count > 0);
+    cartLink.setAttribute('aria-label', count ? `Cart, ${count} item${count === 1 ? '' : 's'}` : 'Cart');
+    cartList.innerHTML = cart.map((it, i) => `
+      <li class="c-item">
+        <img src="${esc(it.img)}" alt="">
+        <div>
+          <p class="c-name">${esc(it.title)}<button class="c-del" type="button" data-act="del" data-i="${i}" aria-label="Remove ${esc(it.title)}">${BIN}</button></p>
+          <p class="c-qt">Qty: ${it.qty}</p>
+          <div class="step">
+            <button type="button" data-act="minus" data-i="${i}" aria-label="Fewer">&minus;</button>
+            <output aria-label="Quantity">${it.qty}</output>
+            <button type="button" data-act="plus" data-i="${i}" aria-label="More">+</button>
+          </div>
+        </div>
+        <p class="c-price">${money(it.price * it.qty)}</p>
+      </li>`).join('');
+    orderList.innerHTML = cart.map(it => `
+      <li class="o-item"><img src="${esc(it.img)}" alt=""><p>${esc(it.title)}<small>Qty: ${it.qty}</small></p></li>`).join('');
+    cartEmpty.hidden = cart.length > 0;
+    toCheckout.disabled = placeBtn.disabled = !cart.length;
+    const t = totals();
+    document.querySelectorAll('[data-sum]').forEach(el => {
+      const k = el.dataset.sum;
+      el.textContent = k === 'disc' && t.disc ? '−' + money(t.disc) : money(t[k]);
+    });
+  }
+  cartList.addEventListener('click', e => {
+    const b = e.target.closest('[data-act]');
+    if (!b) return;
+    const i = +b.dataset.i, it = cart[i];
+    if (b.dataset.act === 'plus') { it.qty = Math.min(99, it.qty + 1); renderCart(); }
+    if (b.dataset.act === 'minus') { it.qty = Math.max(1, it.qty - 1); renderCart(); }
+    if (b.dataset.act === 'del') {        // slide the item away, then remove it
+      b.closest('.c-item').classList.add('leaving');
+      setTimeout(() => { cart.splice(cart.indexOf(it), 1); renderCart(); }, reduceMotion ? 0 : 300);
+    }
+  });
+  const promoForm = document.getElementById('promo-form'), promoMsg = document.getElementById('promo-msg');
+  promoForm.addEventListener('submit', e => {
+    e.preventDefault();
+    const inp = promoForm.code, code = inp.value.trim().toUpperCase();
+    if (!code) { inp.focus(); return; }
+    if (PROMOS[code]) {
+      promo = { code, rate: PROMOS[code] };
+      inp.removeAttribute('aria-invalid');
+      say(promoMsg, `Code ${code} applied: ${PROMOS[code] * 100}% off.`);
+    } else {
+      promo = null;
+      inp.setAttribute('aria-invalid', 'true');
+      say(promoMsg, 'That code isn’t valid.', true);
+    }
+    renderCart();
+  });
+  toCheckout.addEventListener('click', () => { location.hash = 'checkout'; });
+
+  // ---------- checkout ----------
+  const coForm = document.getElementById('co-form');
+  const coMsg = document.getElementById('co-msg');
+  // ticking "Create an account?" or "Ship to a different address?" drops a form down; unticking closes it
+  function toggleDrop(box, open) {
+    if (box._anim) box._anim.cancel();
+    box.disabled = !open;                // an unticked form stops being required at once
+    if (open) box.hidden = false;
+    const done = () => { box._anim = null; if (!open) box.hidden = true; };
+    if (reduceMotion) { done(); return; }
+    const h = box.scrollHeight;
+    box._anim = box.animate(open
+      ? [{ height: '0px', opacity: 0 }, { height: h + 'px', opacity: 1 }]
+      : [{ height: box.offsetHeight + 'px', opacity: 1 }, { height: '0px', opacity: 0 }],
+      { duration: 480, easing: 'cubic-bezier(.2,.7,.2,1)' });
+    box._anim.onfinish = done;
+  }
+  coForm.querySelectorAll('.chk input').forEach(cb => cb.addEventListener('change', () => {
+    cb.setAttribute('aria-expanded', String(cb.checked));
+    toggleDrop(document.getElementById(cb.getAttribute('aria-controls')), cb.checked);
+  }));
+  // card number in groups of four, and the matching card logo lights up
+  const cardIn = document.getElementById('co-card'), brands = document.getElementById('brands');
+  cardIn.addEventListener('input', () => {
+    const d = cardIn.value.replace(/\D/g, '').slice(0, 19);
+    cardIn.value = d.replace(/(\d{4})(?=\d)/g, '$1 ');
+    const b = /^4/.test(d) ? 'visa' : /^(5[1-5]|2[2-7])/.test(d) ? 'mc' : /^(6011|65|64[4-9])/.test(d) ? 'disc' : /^3[47]/.test(d) ? 'amex' : '';
+    if (b) brands.dataset.brand = b; else delete brands.dataset.brand;
+  });
+  const expIn = document.getElementById('co-exp');
+  // expiration: the slash is added for you; "1/30" becomes 01/30, and a full year (12/2030) is fine too
+  expIn.addEventListener('input', e => {
+    if (e.inputType && e.inputType.startsWith('delete')) return;
+    const v = expIn.value.replace(/[^\d/]/g, '');
+    let [mm = '', yy = ''] = v.includes('/') ? v.split('/') : [v.slice(0, 2), v.slice(2)];
+    mm = mm.replace(/\D/g, ''); yy = yy.replace(/\D/g, '').slice(0, 4);
+    if (mm.length === 1 && (+mm > 1 || v.includes('/'))) mm = '0' + mm;
+    mm = mm.slice(0, 2);
+    expIn.value = mm.length === 2 ? mm + '/' + yy : mm;
+  });
+  expIn.addEventListener('blur', () => {   // 12/2030 -> 12/30
+    const m = expIn.value.match(/^(\d{2})\/(\d{4})$/);
+    if (m) expIn.value = m[1] + '/' + m[2].slice(2);
+  });
+  // phone numbers: letters and symbols are dropped as you type; only digits (and a leading +) stay
+  document.querySelectorAll('#co-phone, #sh-phone').forEach(ph => ph.addEventListener('input', () => {
+    const v = ph.value, clean = (v.trim().startsWith('+') ? '+' : '') + v.replace(/\D/g, '').slice(0, 15);
+    if (clean !== v) ph.value = clean;
+  }));
+  const cvcIn = document.getElementById('co-cvc');
+  cvcIn.addEventListener('input', () => { cvcIn.value = cvcIn.value.replace(/\D/g, '').slice(0, 4); });
+
+  coForm.addEventListener('submit', e => {
+    e.preventDefault();
+    if (!cart.length) return;
+    if (!checkForm(coForm)) {
+      const bad = coForm.querySelector('[aria-invalid="true"]');
+      const rule = bad.dataset.rule || (bad.type === 'email' ? 'email' : '');
+      const why = !bad.value.trim() ? 'Please fill in the highlighted fields.'
+        : { email: 'Please enter a valid email address.', pw: 'Your password needs at least 8 characters.',
+            card: 'Please check your card number.', phone: 'Please enter a phone number using numbers only.', exp: 'Please check the expiration date (MM/YY).', cvc: 'Please check the CVC.' }[rule];
+      say(coMsg, why, true);
+      return;
+    }
+    // no payment service is connected yet: nothing is charged or sent
+    coForm.reset();
+    coForm.querySelectorAll('.drop').forEach(box => { box.hidden = true; box.disabled = true; });
+    coForm.querySelectorAll('.chk input').forEach(cb => cb.setAttribute('aria-expanded', 'false'));
+    delete brands.dataset.brand;
+    say(coMsg, '');
+    cart = []; promo = null; promoForm.reset(); say(promoMsg, '');
+    renderCart();
+    ordered = true;
+    location.replace('#thanks');         // Back from the thank-you page skips the (now empty) checkout
+  });
+  renderCart();
+
+  ready = true;
   go(0);
   locked = false;
+  route();                               // opening the site at #cart etc. shows that page
 })();
 </script>
 </body>

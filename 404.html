@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found · The Bare</title>
+<script>
+  // GitHub Pages shows this file for any address that doesn't exist.
+  // Send the visitor to the site's own Error 404 page (with the header and footer).
+  (function () {
+    var seg = location.pathname.split('/').filter(Boolean);
+    var base = /\.github\.io$/.test(location.hostname) && seg.length ? '/' + seg[0] + '/' : '/';
+    location.replace(base + '#404');
+  })();
+</script>
+<style>body{font-family:"Courier New",monospace;padding:40px;color:#111}a{color:inherit}</style>
+</head>
+<body>
+  <p>Error 404 · This page has gone missing. <a href="./">Go to The Bare homepage</a>.</p>
+</body>
+</html>

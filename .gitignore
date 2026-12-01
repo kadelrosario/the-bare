@@ -7,3 +7,9 @@ images/label.png
 images/back.webp
 images/side-a.webp
 images/side-b.webp
+
+# built theme zip (rebuild from wp-theme/the-bare)
+the-bare-theme.zip
+
+# WordPress theme trial: keep local, never push unless the owner says so
+wp-theme/
